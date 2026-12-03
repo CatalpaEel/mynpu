@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -13,8 +14,12 @@ p.add_argument("--run", type=Path, required=True)
 p.add_argument("--stages", nargs="+", default=["01", "02", "03", "04", "04b", "05", "06", "07"])
 p.add_argument("--macro-plan", choices=["left", "diagonal"], default="left")
 p.add_argument("--tag", default="first")
-p.add_argument("--compact-core", action="store_true")
-p.add_argument("--opt-max-density", type=float, default=0.99)
+plans = p.add_mutually_exclusive_group()
+plans.add_argument("--compact-core", action="store_true", help="Opt in to experimental compact floorplan")
+plans.add_argument("--reference-core", action="store_true", help="Select the reference core box (default)")
+p.add_argument("--opt-max-density", type=float, default=0.97)
+p.add_argument("--setup-margin-ns", type=float, default=1.0,
+               help="Optimization guard slack; actual SDC clock periods are unchanged")
 p.add_argument(
     "--skip-route-setup-fix",
     action="store_true",
@@ -33,6 +38,7 @@ p.add_argument(
 a = p.parse_args()
 assert a.stage_script is None or len(a.stages) == 1
 assert 0 < a.opt_max_density < 1
+assert math.isfinite(a.setup_margin_ns) and a.setup_margin_ns >= 0
 r = a.run.resolve()
 sha = lambda f: hashlib.sha256(Path(f).read_bytes()).hexdigest()
 assert a.tag.replace("_", "").replace("-", "").isalnum()
@@ -72,7 +78,7 @@ for stage in a.stages:
         "CHIP_COMPACT_CORE": "1" if a.compact_core else "0",
         "FLOW_FIX_ROUTE_SETUP": "0" if a.skip_route_setup_fix else "1",
         "FLOW_FIX_ROUTE_HOLD": "0" if a.skip_route_hold_fix else "1",
-        "FLOW_SETUP_MARGIN_NS": "0.30",
+        "FLOW_SETUP_MARGIN_NS": str(a.setup_margin_ns),
         "FLOW_OPT_MAX_DENSITY": str(a.opt_max_density),
     }
     with log.open("w") as f:
@@ -85,8 +91,10 @@ for stage in a.stages:
                 "command_completed": completed,
                 "stage": stage,
                 "macro_plan": a.macro_plan,
+                "compact_core": a.compact_core,
                 "returncode": rc,
                 "opt_max_density": a.opt_max_density,
+                "setup_margin_ns": a.setup_margin_ns,
                 "route_setup_fix": not a.skip_route_setup_fix,
                 "route_hold_fix": not a.skip_route_hold_fix,
                 "command": cmd,

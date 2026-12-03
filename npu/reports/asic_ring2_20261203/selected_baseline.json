@@ -1,0 +1,36 @@
+{
+  "selected_by_user": true,
+  "run": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261203-tt-ring2-gap1",
+  "checkpoint": "13_finished",
+  "core_synthesis_run": "20261202-tt-core",
+  "die_um": 1950,
+  "core_box_um": [
+    130.48,
+    129.36,
+    1819.84,
+    1819.84
+  ],
+  "ring_width_um": 2,
+  "required_sealring_outer_bbox_um": [
+    -15,
+    -15,
+    1965,
+    1965
+  ],
+  "minimum_sealring_inner_clearance_um": 1,
+  "setup_uncertainty_ns": 0.5,
+  "hold_uncertainty_ns": 0.2,
+  "pending": [
+    "10 native DRC violations",
+    "regular connectivity VDDPST/VSSPST classification",
+    "seal ring clearance audit",
+    "fresh Calibre signoff"
+  ],
+  "known_setup_ss_wns_ns": -2.347,
+  "sha256": {
+    "/home/s2400012841/chip-fullstack-2026/eda-runs/20261203-tt-ring2-gap1/manifest.json": "1a42360f18b9c994862221af26b01773781400b9025f75bde285bb9e9d7dd609",
+    "/home/s2400012841/chip-fullstack-2026/eda-runs/20261203-tt-ring2-gap1/scripts/chip.sdc": "06d1191994f6182f4eeb151ed92f9cc892530f1b7103ba89dff75076c934b2c5",
+    "/home/s2400012841/chip-fullstack-2026/eda-runs/20261203-tt-ring2-gap1/scripts/pnr_02_powerplan.tcl": "6e78cc84f7fadcb8ca90b3ca48842f80b0ad4a8e077609b5ce47f79afce7d5df",
+    "/home/s2400012841/chip-fullstack-2026/eda-runs/20261203-tt-ring2-gap1/mynpu/pnr/checkpoints/13_finished.enc": "e6f34aaea245c75863b25c2b4a329a829d6303f175dcb01347206b3d4ca8f1e0"
+  }
+}

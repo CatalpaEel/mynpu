@@ -1,0 +1,45 @@
+{
+  "sha256": {
+    "/home/almalinux/tsmc180/tcb018gbwp7t_290a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcb018gbwp7t_270a/tcb018gbwp7ttc.lib": "7378c9a4ae778909fe36956e2c7b42b90851eb7e6d37af84290ac6c4c64cc10f",
+    "/home/s2400012841/chip-fullstack-2026/soc_cv32e40p_template_pnr-stu/src/macro/RA1SHD_2048x32M8/RA1SHD_2048x32M8_tt_1p8_25C_syn.lib": "e179b0f6842b66e34c4ae95c2ee3253ace2e35475300b6cfcb15f0bc079fd6fe",
+    "/home/almalinux/tsmc180/tpd018nv_280a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tpd018nv_280a/tpd018nvtc.lib": "09ec264c1f98b5827fedcbeb0c8432c57fa178826bdd18f44af7d005224cbb57",
+    "/home/almalinux/tsmc180/tcb018gbwp7t_290a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcb018gbwp7t_270a/tcb018gbwp7twc.lib": "9a689cf68d3f05a14659b3c229aefd2e2efa431d37dc59dc9ac2eeb5fdba065c",
+    "/home/almalinux/tsmc180/tpd018nv_280a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tpd018nv_280a/tpd018nvwc.lib": "a73580446059cdcd0266d66b3c87c24ffa4ce10b18ed85e4fabbfb41b1607166",
+    "/home/s2400012841/chip-fullstack-2026/soc_cv32e40p_template_pnr-stu/src/macro/RA1SHD_2048x32M8/RA1SHD_2048x32M8_ss_1p62_125C_syn.lib": "01895c490ce7417259dc29e295375fa3c9001498acedf9ee1d36fafd9363a1f8",
+    "/home/almalinux/tsmc180/tcb018gbwp7t_290a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcb018gbwp7t_270a/tcb018gbwp7tbc.lib": "5cf5207ef9e067f4c8622cd25e2792840660889f0267c632dc9246400b193ac0",
+    "/home/almalinux/tsmc180/tpd018nv_280a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tpd018nv_280a/tpd018nvbc.lib": "e934b6324265a253de11d92c25e8017343ad3c7a7bf4e40f2cd98ace21661ef1",
+    "/home/s2400012841/chip-fullstack-2026/soc_cv32e40p_template_pnr-stu/src/macro/RA1SHD_2048x32M8/RA1SHD_2048x32M8_ff_1p98_0C_syn.lib": "78fea04d224a6b51e39a4e734003fe7f6063489ee04050c30e1cfebb4d154e11",
+    "/home/almalinux/tsmc180/tcb018gbwp7t_290a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcb018gbwp7t_270a/tcb018gbwp7tlt.lib": "28a749259b0e6d394f42d3a4731f3ffb29f92ef046c3921ce83635a72fe891de",
+    "/home/almalinux/tsmc180/tpd018nv_280a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tpd018nv_280a/tpd018nvlt.lib": "a5608c5a7c6ba0e0918a44d3105944979b985273547538088498be479a2eaa48",
+    "/home/s2400012841/chip-fullstack-2026/soc_cv32e40p_template_pnr-stu/src/macro/RA1SHD_2048x32M8/RA1SHD_2048x32M8_ff_1p98_-40C_syn.lib": "78fb06d928e4a1aaa3e62d5f403d5d0130b71847229440eb106371966f7a55dc"
+  },
+  "matches_current_files": {
+    "/home/almalinux/tsmc180/tcb018gbwp7t_290a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcb018gbwp7t_270a/tcb018gbwp7ttc.lib": true,
+    "/home/s2400012841/chip-fullstack-2026/soc_cv32e40p_template_pnr-stu/src/macro/RA1SHD_2048x32M8/RA1SHD_2048x32M8_tt_1p8_25C_syn.lib": true,
+    "/home/almalinux/tsmc180/tpd018nv_280a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tpd018nv_280a/tpd018nvtc.lib": true,
+    "/home/almalinux/tsmc180/tcb018gbwp7t_290a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcb018gbwp7t_270a/tcb018gbwp7twc.lib": true,
+    "/home/almalinux/tsmc180/tpd018nv_280a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tpd018nv_280a/tpd018nvwc.lib": true,
+    "/home/s2400012841/chip-fullstack-2026/soc_cv32e40p_template_pnr-stu/src/macro/RA1SHD_2048x32M8/RA1SHD_2048x32M8_ss_1p62_125C_syn.lib": true,
+    "/home/almalinux/tsmc180/tcb018gbwp7t_290a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcb018gbwp7t_270a/tcb018gbwp7tbc.lib": true,
+    "/home/almalinux/tsmc180/tpd018nv_280a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tpd018nv_280a/tpd018nvbc.lib": true,
+    "/home/s2400012841/chip-fullstack-2026/soc_cv32e40p_template_pnr-stu/src/macro/RA1SHD_2048x32M8/RA1SHD_2048x32M8_ff_1p98_0C_syn.lib": true,
+    "/home/almalinux/tsmc180/tcb018gbwp7t_290a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tcb018gbwp7t_270a/tcb018gbwp7tlt.lib": true,
+    "/home/almalinux/tsmc180/tpd018nv_280a/TSMCHOME/digital/Front_End/timing_power_noise/NLDM/tpd018nv_280a/tpd018nvlt.lib": true,
+    "/home/s2400012841/chip-fullstack-2026/soc_cv32e40p_template_pnr-stu/src/macro/RA1SHD_2048x32M8/RA1SHD_2048x32M8_ff_1p98_-40C_syn.lib": true
+  },
+  "pvt_scope": {
+    "setup": [
+      "SS125",
+      "TT25",
+      "FF0",
+      "FF-40"
+    ],
+    "hold": [
+      "FF-40",
+      "FF0",
+      "TT25",
+      "SS125"
+    ],
+    "rc": "available typical captable; not qualified RCmin/RCmax"
+  }
+}

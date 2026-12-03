@@ -9,7 +9,7 @@ globalNetConnect VDD -type pgpin -pin VDD -all
 globalNetConnect VSS -type pgpin -pin VSS -all
 setAddRingMode -reset
 setAddRingMode -avoid_short true -stacked_via_bottom_layer METAL1 -stacked_via_top_layer METAL5
-set ring_width 4
+set ring_width 2
 set ring_spacing 2
 set ring_offset 2
 if {[info exists env(CHIP_COMPACT_CORE)] && $env(CHIP_COMPACT_CORE) eq "1"} {set ring_width 2;set ring_spacing 1;set ring_offset 1}

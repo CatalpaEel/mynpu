@@ -7,7 +7,7 @@ bit/MCS、源码、程序/模型及原始记录均已归档；固定标签为 `e
 实板priv错误的定位与PC配置修正见[运行态板测记录](npu/fpga/ego1/SBA-RUNNING-20261116.md)。
 后续main源码变更需要另行验证，不能自动沿用该固定版本的结论。
 
-> 外部Host接口已删除，SoC仿真与板级访问统一走[JTAG Debug Module SBA](npu/docs/jtag.md)，主线不包含GPIO。2026-11-18已用53655b5加Genus端口兼容修复重跑ASIC后端，严格LVS/ERC残项见[本轮报告](npu/docs/asic-main53655b5-signoff-20261118.md)。另一次Vivado 2025.2的19,925 LUT实现属于独立历史运行，见[该次实现结果](npu/fpga/ego1/BITSTREAM-20261115.md)；本次实测镜像使用Vivado 2023.2，为20,048 LUT。
+> 当前选定 ASIC 后端为 TT 综合、原 core、2 µm 电源环版本。四角 hold 通过，最差 +0.037 ns；SS setup 为 −2.347 ns。原生 DRC/PG/天线通过，Calibre 天线/WB 为零，严格 LVS 与 ESD/LUP DRC 仍有残项，全图形 1 µm seal ring 净空待独立验收。见[最新后端证据](npu/reports/asic_ring2_20261203/README.md)。外部访问采用 JTAG SBA，主线无 GPIO。
 
 基于 CV32E40P 的整数 NPU，使用独立 Matrix、CNN、Vector 计算单元和软件任务调度。
 本文描述当前默认设计；配置来源为 [build_config.json](npu/build_config.json)，接口以 RTL 和软件头文件为准。

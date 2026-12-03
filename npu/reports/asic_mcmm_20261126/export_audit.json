@@ -1,0 +1,93 @@
+{
+  "export_integrity_passed": true,
+  "scope": "File integrity, structure references and named interfaces; not DRC/LVS or SDF backannotation",
+  "def_units_per_um": 2000,
+  "die_um": [
+    0.0,
+    0.0,
+    1950.0,
+    1950.0
+  ],
+  "def_components": 111779,
+  "top_ports": [
+    "VDD",
+    "VDDPST",
+    "VSS",
+    "VSSPST",
+    "boot_ready_i",
+    "clk_i",
+    "cpu_debug_halted_o",
+    "npu_irq_o",
+    "rst_ni",
+    "tck_i",
+    "td_i",
+    "td_o",
+    "tms_i"
+  ],
+  "gds_structure_count": 764,
+  "gds_undefined_references": [],
+  "gds_dbu_um": 0.0004999999999999999,
+  "gds_instance_counts": {
+    "RA1SHD_2048x32M8": 2,
+    "PDDW0204CDG": 9,
+    "PVDD1CDG": 8,
+    "PVSS1CDG": 8,
+    "PVDD2CDG": 4,
+    "PVSS2CDG": 4,
+    "PVDD2POC": 4,
+    "PCORNER": 4,
+    "PAD60LU_OBV": 37
+  },
+  "spef_net_count": 89865,
+  "spef_end_count": 89865,
+  "sdf_cell_count": 81504,
+  "pvt_exports": {
+    "func_ss_io": {
+      "spef_net_count": 89865,
+      "sdf_cell_count": 81504,
+      "files": {
+        "mynpu_asic_top.func_ss_io.sdc": 2236,
+        "mynpu_asic_top.func_ss_io.spef.gz": 35880779,
+        "mynpu_asic_top.func_ss_io.sdf.gz": 17551605
+      }
+    },
+    "func_tt_io": {
+      "spef_net_count": 89865,
+      "sdf_cell_count": 81504,
+      "files": {
+        "mynpu_asic_top.func_tt_io.sdc": 2236,
+        "mynpu_asic_top.func_tt_io.spef.gz": 35854209,
+        "mynpu_asic_top.func_tt_io.sdf.gz": 16928367
+      }
+    },
+    "func_ff0_io": {
+      "spef_net_count": 89865,
+      "sdf_cell_count": 81504,
+      "files": {
+        "mynpu_asic_top.func_ff0_io.sdc": 2236,
+        "mynpu_asic_top.func_ff0_io.spef.gz": 35841312,
+        "mynpu_asic_top.func_ff0_io.sdf.gz": 16530844
+      }
+    },
+    "func_ffm40_io": {
+      "spef_net_count": 89865,
+      "sdf_cell_count": 81504,
+      "files": {
+        "mynpu_asic_top.func_ffm40_io.sdc": 2236,
+        "mynpu_asic_top.func_ffm40_io.spef.gz": 35826007,
+        "mynpu_asic_top.func_ffm40_io.sdf.gz": 16422779
+      }
+    }
+  },
+  "ordinary_io_supply_term_count": 12,
+  "files": {
+    "mynpu_asic_top.def": 109744696,
+    "mynpu_asic_top.flat_lvs.v": 28198478,
+    "mynpu_asic_top.hier_postpnr.v": 14196462,
+    "mynpu_asic_top.sdc": 2236,
+    "mynpu_asic_top.spef.gz": 35854208,
+    "mynpu_asic_top.sdf.gz": 18885353,
+    "mynpu_asic_top.lef": 5108,
+    "mynpu_asic_top.gds.gz": 18191457
+  }
+}

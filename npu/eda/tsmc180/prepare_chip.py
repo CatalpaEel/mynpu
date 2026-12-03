@@ -36,7 +36,10 @@ for name in ["scripts", "inputs", "mynpu/chip_synth", "setup"]:
 old = Path(__file__).with_name("fullchip")
 for f in old.glob("*"):
     if f.suffix in [".tcl", ".py"]:
-        shutil.copy2(f, run / "scripts" / f.name)
+        if f.suffix == ".tcl":
+            (run / "scripts" / f.name).write_text(f.read_text().replace("@RUN_ROOT@", str(run)))
+        else:
+            shutil.copy2(f, run / "scripts" / f.name)
 shutil.copy2(core / "optimized.v", run / "inputs/core.v")
 shutil.copy2(Path(__file__).with_name("chip_top.sv"), run / "inputs/chip_top.sv")
 pdk = Path("/home/almalinux/tsmc180")
@@ -47,8 +50,8 @@ macro = ROOT.parent / "soc_cv32e40p_template_pnr-stu/src/macro/RA1SHD_2048x32M8"
 sdc = """create_clock -name sys_clk -period 20 -waveform {0 10} [get_ports clk_i]
 create_clock -name jtag_clk -period 100 -waveform {0 50} [get_ports tck_i]
 set_clock_groups -asynchronous -group [get_clocks sys_clk] -group [get_clocks jtag_clk]
-set_clock_uncertainty -setup 0.52 [all_clocks]
-set_clock_uncertainty -hold 0.2 [all_clocks]
+set_clock_uncertainty -setup 0.50 [all_clocks]
+set_clock_uncertainty -hold 0.20 [all_clocks]
 set_input_delay 0.5 -clock sys_clk [get_ports boot_ready_i]
 set_output_delay 0.5 -clock sys_clk [get_ports {npu_irq_o cpu_debug_halted_o}]
 set_input_delay 0.5 -clock jtag_clk [get_ports {tms_i td_i}]
@@ -134,6 +137,22 @@ extra = [
     bond / "Back_End/gds/tpb018v_180a/cup/6lm/tpb018v.gds",
 ]
 manifest["library_sha256"].update({str(f): sha(f) for f in extra})
+# Every active PVT view must have its actual standard/IO/SRAM inputs recorded.
+pvt_inputs = []
+for stdlib, iolib, sramlib in [
+    ("tcb018gbwp7ttc.lib", "tpd018nvtc.lib", "RA1SHD_2048x32M8_tt_1p8_25C_syn.lib"),
+    ("tcb018gbwp7twc.lib", "tpd018nvwc.lib", "RA1SHD_2048x32M8_ss_1p62_125C_syn.lib"),
+    ("tcb018gbwp7tbc.lib", "tpd018nvbc.lib", "RA1SHD_2048x32M8_ff_1p98_0C_syn.lib"),
+    ("tcb018gbwp7tlt.lib", "tpd018nvlt.lib", "RA1SHD_2048x32M8_ff_1p98_-40C_syn.lib"),
+]:
+    pvt_inputs += [std / "Front_End/timing_power_noise/NLDM/tcb018gbwp7t_270a" / stdlib,
+                   io / "Front_End/timing_power_noise/NLDM/tpd018nv_280a" / iolib,
+                   macro / sramlib]
+manifest["library_sha256"].update({str(f): sha(f) for f in pvt_inputs})
+manifest["pvt_scope"] = {"setup": ["SS125", "TT25", "FF0", "FF-40"],
+                         "hold": ["FF-40", "FF0", "TT25", "SS125"],
+                         "rc": "available typical captable; not qualified RCmin/RCmax"}
+manifest["core_library_manifest_sha256"] = sha(core / "library_manifest.json")
 manifest["frozen_script_sha256"] = {
     f.name: sha(f) for f in (run / "scripts").iterdir() if f.is_file()
 }

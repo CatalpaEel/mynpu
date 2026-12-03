@@ -1,0 +1,537 @@
+{
+  "run": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr",
+  "git_commit": "2d674be051f2e103e88ae832db83f37ed298c238",
+  "pvt_scope": {
+    "setup": [
+      "SS125",
+      "TT25",
+      "FF0",
+      "FF-40"
+    ],
+    "hold": [
+      "FF-40",
+      "FF0",
+      "TT25",
+      "SS125"
+    ],
+    "rc": "available typical captable; not qualified RCmin/RCmax"
+  },
+  "synth_netlist_sha256": "afd6e2fefab6de4d749eef47a16ec4a63c2511bdc15e0740cffd0838f1be4f5e",
+  "rtl_source_identity_audit": {
+    "git_commit": "2d674be051f2e103e88ae832db83f37ed298c238",
+    "source_hashes_all_match": true,
+    "matched_files": 70,
+    "files": {
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/include/cv32e40p_pkg.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/include/cv32e40p_apu_core_pkg.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/include/cv32e40p_fpu_pkg.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/common_cells/cf_math_pkg.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/debug/dm_pkg.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/clk_rst/tc_clk.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/clk_rst/pulp_clk_cells.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/clk_rst/cluster_clk_cells.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/common_cells/fifo_v3.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/common_cells/fifo_v2.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/common_cells/cdc_2phase.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/clk_rst/rstgen_bypass.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/clk_rst/rstgen.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/debug/debug_rom.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/debug/dm_csrs.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/debug/dm_mem.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/debug/dm_sba.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/debug/dm_top.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/debug/dmi_cdc.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/debug/dmi_jtag_tap.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/soc/rtl/debug/dmi_jtag.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_aligner.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_alu.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_alu_div.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_apu_disp.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_compressed_decoder.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_controller.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_core.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_cs_registers.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_decoder.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_ex_stage.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_ff_one.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_fifo.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_hwloop_regs.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_id_stage.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_if_stage.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_int_controller.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_load_store_unit.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_mult.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_obi_interface.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_popcnt.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_prefetch_buffer.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_prefetch_controller.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_register_file_ff.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_sleep_unit.sv": true,
+      "external/lab3-ST/SoC_cv32e40p/cpu_cv32e40p/rtl/cv32e40p_top.sv": true,
+      "npu/rtl/common/npu_addr_pkg.sv": true,
+      "npu/rtl/cnn/npu_stream_pkg.sv": true,
+      "npu/rtl/common/npu_rr_select.sv": true,
+      "npu/rtl/common/npu_clock_gate.sv": true,
+      "npu/rtl/cnn/npu_cnn.sv": true,
+      "npu/rtl/cnn/npu_cnn_mac.sv": true,
+      "npu/rtl/top/npu_core.sv": true,
+      "npu/rtl/interconnect/npu_data_regfile.sv": true,
+      "npu/rtl/debug/npu_debug_boot.sv": true,
+      "npu/rtl/debug/npu_jtag_debug.sv": true,
+      "npu/rtl/matrix/npu_matmul.sv": true,
+      "npu/rtl/matrix/npu_matrix_stream.sv": true,
+      "npu/rtl/control/npu_mmio.sv": true,
+      "npu/rtl/cnn/npu_stream.sv": true,
+      "npu/rtl/cnn/npu_stream_control.sv": true,
+      "npu/rtl/cnn/npu_stream_engine.sv": true,
+      "npu/rtl/vector/npu_vector.sv": true,
+      "npu/rtl/vector/npu_vector_stream.sv": true,
+      "npu/rtl/interconnect/xbar.sv": true,
+      "npu/rtl/interconnect/xbar_stream.sv": true,
+      "npu/rtl/interconnect/npu_multi_read.sv": true,
+      "npu/rtl/quant/npu_shared_quant.sv": true,
+      "npu/rtl/common/npu_store_pack.sv": true,
+      "npu/rtl/top/npu_soc.sv": true
+    }
+  },
+  "native_checks": {
+    "drc": 0,
+    "pg": 0,
+    "antenna": 0,
+    "signal_native_rails_only": true
+  },
+  "mcmm_timing": {
+    "passed": true,
+    "phases": {
+      "final_setup": {
+        "summary": {
+          "wns_ns": 0.043,
+          "tns_ns": 0.0,
+          "violating_paths": 0.0
+        },
+        "views": {
+          "func_ss_io": {
+            "worst_reported_slack_ns": 0.043,
+            "reported_paths": 100,
+            "passed": true,
+            "sha256": {
+              "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_setup/func_ss_io/mynpu_asic_top_postRoute_all.tarpt.gz": "a50de95e73c8542b3ef5fc922a2b9fa11e329551040253af1f052c4811094179"
+            }
+          },
+          "func_tt_io": {
+            "worst_reported_slack_ns": 5.866,
+            "reported_paths": 100,
+            "passed": true,
+            "sha256": {
+              "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_setup/func_tt_io/mynpu_asic_top_postRoute_all.tarpt.gz": "65d64ec5e6b249cc116ed4a82adaf5763f4aacbeb3aebd4c35b66521b1d6756a"
+            }
+          },
+          "func_ff0_io": {
+            "worst_reported_slack_ns": 7.071,
+            "reported_paths": 100,
+            "passed": true,
+            "sha256": {
+              "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_setup/func_ff0_io/mynpu_asic_top_postRoute_all.tarpt.gz": "208d798f9fd0160bb59bf8b6b10fa1862201f7c192d62a30fac7b2b1d00fc807"
+            }
+          },
+          "func_ffm40_io": {
+            "worst_reported_slack_ns": 7.202,
+            "reported_paths": 100,
+            "passed": true,
+            "sha256": {
+              "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_setup/func_ffm40_io/mynpu_asic_top_postRoute_all.tarpt.gz": "584c15f325fb4cf4d60e0e2452ae3bc715401cbe9e5fc3b211351ed5fb1b2d36"
+            }
+          }
+        },
+        "passed": true
+      },
+      "final_hold": {
+        "summary": {
+          "wns_ns": 0.2,
+          "tns_ns": 0.0,
+          "violating_paths": 0.0
+        },
+        "views": {
+          "func_ss_io": {
+            "worst_reported_slack_ns": 0.212,
+            "reported_paths": 100,
+            "passed": true,
+            "sha256": {
+              "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_hold/func_ss_io/mynpu_asic_top_postRoute_all_hold.tarpt.gz": "47c4b141599a25be3c6e222a854d307a137a85cf0efdaf8fd23cf967afc8c3e6"
+            }
+          },
+          "func_tt_io": {
+            "worst_reported_slack_ns": 0.283,
+            "reported_paths": 100,
+            "passed": true,
+            "sha256": {
+              "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_hold/func_tt_io/mynpu_asic_top_postRoute_all_hold.tarpt.gz": "9272259cb6beeee11c1ea4c2ea3202d81d1eedb4db0da8f92a7682fc73cf2a70"
+            }
+          },
+          "func_ff0_io": {
+            "worst_reported_slack_ns": 0.216,
+            "reported_paths": 100,
+            "passed": true,
+            "sha256": {
+              "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_hold/func_ff0_io/mynpu_asic_top_postRoute_all_hold.tarpt.gz": "7ad894cd8cb84ce672e984a469dad32b2544094b3dd461c70973fb3ac289d60d"
+            }
+          },
+          "func_ffm40_io": {
+            "worst_reported_slack_ns": 0.2,
+            "reported_paths": 100,
+            "passed": true,
+            "sha256": {
+              "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_hold/func_ffm40_io/mynpu_asic_top_postRoute_all_hold.tarpt.gz": "2252742e31ba5c152c4119c664e97223f70e4f3a5f0d2ef360038f41ec822f33"
+            }
+          }
+        },
+        "passed": true
+      }
+    },
+    "scope": "Matched four-PVT STA with available typical captable at each temperature. Not qualified RCmin/RCmax, statistical OCV, or EM/IR signoff."
+  },
+  "core_nonfiller_including_sram_mm2": 2.7589640455,
+  "core_physical_checkpoint": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/checkpoints/43_mcmm_final.enc.dat",
+  "jtag_gate": {
+    "passed": true,
+    "shell": false,
+    "sha256": {
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/outputs/final/mynpu_asic_top.hier_postpnr.v": "cfbc669da2912c14ce430a1369b9c09fb0bf14ef3e321bf45793913bb5e99512",
+      "/home/almalinux/tsmc180/tcb018gbwp7t_290a/TSMCHOME/digital/Front_End/verilog/tcb018gbwp7t_270a/tcb018gbwp7t.v": "e1d4d2b7b789f9b7e5bfdc1b1597434b53d65699b68823c457dc78e146c636b3",
+      "/home/almalinux/tsmc180/tpd018nv_280a/TSMCHOME/digital/Front_End/verilog/tpd018nv_260a/tpd018nv.v": "57d800247aa58b8113d89ec5584b646e7d620248eec08381cb024734e8cfa2c2",
+      "/home/s2400012841/chip-fullstack-2026/soc_cv32e40p_template_pnr-stu/src/macro/RA1SHD_2048x32M8/RA1SHD_2048x32M8.v": "52fd590082b4f63573856baf44d8e59b5ab21db56b9c11aeaf4d45376b32d54d",
+      "/home/s2400012841/chip-fullstack-2026/mynpu-softpe/npu/tb/tb_chip_jtag.sv": "75584170da50cec0452aebdc19d99c8e533f0caee0ab4a0c2fa2dd0dcd90ba1c",
+      "/home/s2400012841/chip-fullstack-2026/mynpu-softpe/npu/tb/db_jtag_tasks.svh": "220e2617385913779c8530dc82ff5632f444c0f9438df1dc9e4482fdf750ac5b",
+      "/home/s2400012841/chip-fullstack-2026/mynpu-softpe/npu/build/chip-mcmm20261126final2/db_jtag_tasks.svh": "9801c34b8056a8c92db88ca55a5ab0418b3878c78bc31eb9977fb993c45eef34",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/sram2.hex": "b3d8a2a2d5ba2c9411666488662e703586a7b68c0af1421538341e8ca9df38be",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/sram6.hex": "b77e95da14ba7de0a9527849e99ffb1974a138465b1b0658f4cb27a99cdcb8ba",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold7_1.hex": "345540f696ff3c07235c5f6dfbcc1ff49323678e85b94f47f8d16689e2abd181",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold6_5.hex": "d52422af4cc83b594c739b5ba35dc5741a35e573635af09a3dfc4dc351f14b86",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold2_5.hex": "1565334b100fdbe1ca120ce52643f9d66ce4529e2b0c6b268f5128fa55157b60",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold6_2.hex": "5affe0d369c1816932d383c42595dbfc49ce76c6a2e641d0b0049c7f1da40119",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold9_5.hex": "c40db4e9314a09c40e5b61ec6c59b1ae6788c9c01489cc95780d79c0da678376",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold7_4.hex": "b46db84411cc246e8d27b83869002dfbac94ab19f3a15a280dc24c86164bcaed",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold6_3.hex": "c1ade21e9495fd8f1d582a59a781a612318ca8e8b9395026e1b855388717cc61",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/input8.hex": "1234a05be7fefe6a967660c9167a53ff42e34684a73d445f6e5bdd7dfaf0a103",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold7_0.hex": "4f98cb9b6c367803a8334c2687e1b05bbc3bf36e14b24e148843ad767abfbca9",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold5_2.hex": "e4312f5f222db4188337b5d1234114deb774b12c23097c9320f1a37c40f7c877",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold8_2.hex": "0988109aa6e2f0cb23e9c91896cfc362f6c44c34973b13fd12fb5c0da2ac2abd",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold9_1.hex": "291186267a4d50722408e5f7f15563863f347fe9c824360c6ffaa80b0edd1adf",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold8_4.hex": "8045cee08adae6d4078d581b86f9bd7a98be64a4bbbc538b5ad1f77fb5d506f6",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold3_1.hex": "94794f00301c0d2ad6e0cb38b504dca75f506ac2046498ae2a80729d5ddb7270",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold4_4.hex": "9fca4e89d5e330f4cc897cd6023fd3226c3ff98e0115b555f9dbcb1c649ae2de",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold0_2.hex": "8d9bff70709daebb090b6d61f0347b48a4b6a0fd52c7bbc9306bf676b9bcb73d",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold7_2.hex": "dc3654f6ca26313605718b74cd91909356768663445bffb01388c45c8d63c733",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold1_2.hex": "aa8942680f093c4fbda92942dc6f1a0c12f9bdfc37e1762061c1e971b0ba5aea",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/input4.hex": "70241669e9bfb1e884b012f9748d59da634ce078a27bcf19c817d0cbb0159c65",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/sram7.hex": "a614728b77e7e9375255d5624cda4afda86d40992a7155a6903e0933367c7d4d",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold7_5.hex": "0318f17382d00d478525e935a3f96c7e46f8d8d63f86ab71b724b90ecdc6b0f1",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold1_4.hex": "353a1d406f83470de40721442c4fda581ac0bd0c3b484a6aaab940e040a7d89c",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/boot.hex": "ff237f523b051a1aba3a79551d6a7bd110b14db2931ae59bb98490f415dab5ba",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold4_0.hex": "4c85a29ae0b9b0d9dfb6d127e49a4bd7225a97e6b1539902c0e485b70b3fab77",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold8_3.hex": "f5283bce4366e5464a1b41e4f886a2a6e4d0cc7f9ce6d3cbea01bd417ad5c993",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold8_1.hex": "da99a4c5b7b1c5f3ad2558f91fab9fc868509638fc074ff72b94a75ad96ddee2",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold7_3.hex": "17ef0daf5da411c21e41dfcfcc758b9c54d716280215c07da0c34699098a5609",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/input0.hex": "910952a5eb7938623db2032d4c2116d793b94efd3e9b673e0e6443c56167115b",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/sram3.hex": "07b570842de018a8ee80840ea0e0570f9c2e0251f73a03203f6c2f080f4bd135",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold2_3.hex": "56a80dfddb8d7b3bdee89c068d7ee0c1424d6a03c1154d010c3bdf4207273dd2",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold0_1.hex": "f9fafafc73d1e86436cd28bf1a356e661dc4a31598e6a9e805f9760555f96df9",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold1_3.hex": "7fc177f3ba823452621605ab932df25fd39ac0980e24b2c9a6512070e814f741",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/sram0.hex": "f1041cdc02b05de8f04cd5844733290a445352f4b181aeb3358efcd8f0c62fe8",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/sram5.hex": "8ae34edd6a3f91ca143455aa556e094627fb1b12a46eccdce8a7d3b9fcdd2b83",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold1_1.hex": "fb0b75fed43a5bf6bcf33ccd4611f5506f57135331a41fb2911a59ccf8886b5d",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold3_4.hex": "76dcd33ff8e4d138f919f75aae679d3a5e8ae3358091977046c01e9b6a4089ed",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/stream_boot.hex": "0fd94b49e0649e7db4655e4b8bb5f8a5fd86a6b2928eee31e3e045e208d23ec3",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold9_2.hex": "5c3fd00038130bb074e9cc4976e3c2532d19f641c9b54793fc3a870ae05f09ca",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold0_4.hex": "d2b3e7844750209e2bf57a62061740ae01a6ccaa0be0163822679a10e4d12504",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold5_5.hex": "1622ea72595077fdfce44f3282d78d260c8dc59cde04ecf866b0c8958eb19dc3",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold2_4.hex": "0cc94a237ccb5c06bfa626969cedefd555c9e60a14cff3284be89f841ddbdd0f",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold3_2.hex": "9e480c811dba25597117596501a56e5202116d23d59010d2faa8cf6d9a09b366",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/input3.hex": "0b2d39f796e31f861fff3d0feb480b916cdc3e12d175084d1336aef41d450262",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/sram9.hex": "ceb8f95f9001e97d1181773011e26bbbf9e105e725219e7c77bebe10a030ba7d",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold5_0.hex": "62a4fcd49333f881330be595fea6f50385fd2ab249ac14022cb9ae29d90ec6cc",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold2_1.hex": "1658e6121527474b2304d60e353af3d2eceb24f192d8d362eff3b4fa00722f8d",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold0_0.hex": "aa071d584486e19636034ba6502c9ec82fe8f7044e1775a85a51ee88ce6661d1",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/input6.hex": "fea6585eb22c82323cff2ef0c2a189ddad3a121893b3e84b430a26f33fbc1e6b",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold6_0.hex": "8594f68e85b17e2a981a6ba106d442a6e741e7a36dc0fcdbbffdf72b93e21ffa",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold3_5.hex": "de88696e62c23f2c44b71fb5d81c578b3375d61f64c9cd6469a27b0eeb94a1ff",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold9_0.hex": "2c232a77b5773815040de7cbb84cfe28ee7eedcdc25235fe39dca221d772a46d",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold1_5.hex": "00564ffcdb982cbee3717566cb86109dc80d5465a00462c8903963abf3a22ebd",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold5_3.hex": "73118a31d4c1239bc56c100b84b27f756d3cc887587c2ae6c9a5e47590bda964",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold4_3.hex": "31603fa05dc25eeb6d82e75862d2ddd491cb6b4b09dbae99653d8943d92cca8d",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/input2.hex": "ffa9f9739ea0126090314d08885598e069af5c825c2f37eba1d1ec0fd19540cb",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/input9.hex": "914f3fc1532e2a6da37a477326f0aac7dd4a9a023fa82ab62192f5ef9fd005d4",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold4_1.hex": "ed8a9213a74ed8b9125efdab7f7fa1a4c8cc9a52cd58f57be8d6fb2ab50ad79e",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold3_0.hex": "b1d38e73415bb7641fca9104372e3f52b73d74b8c44ca84a7c76315312a14865",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold1_0.hex": "ed8bddbd9acf21ddc1735a87f89d4e168e7ad271d94be793fe4bf53510e893a8",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/input7.hex": "da017e83648709b0fe7576370bebc50ddc29d3e10bbeae35f6a4d2ff95fb0764",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold8_5.hex": "0d1a72329a799b40d33214613c8dc92a4febc48b3382af9d8745c74314a349ce",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold0_3.hex": "627f9ab127272046334d6fd804b36a2bc1037a9c554a020f641786a248c4a4c7",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold4_2.hex": "776b280a6f11819b73db38d6facd2129af95e977d96516c9938ae0a9ea7e2d56",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold5_4.hex": "13300f09e9eb92fdfdcc664ce2fea5dab75a7b0cbffbc88d59b2c201febca751",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/sram4.hex": "93a8852ff1dba77a58d495b48378eb744607fb7eb1e88b23055ca00c4025cb85",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold4_5.hex": "c18dab0f503097200410913532a5a8d1d95f28b8d6e76c432ff90c846e602950",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold9_4.hex": "cab79467932ba66de9edd80e194786a7e9ba58dcb635c680464b2c23429d638a",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold9_3.hex": "d82b2e08dcd03482673b46fbde2f05add751cf17be81104c0369065c3cc95cd6",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold0_5.hex": "dbf3511560759e6f24404a12f05a059ea1bc97ff90a1f657d145994d8aa0e996",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold2_0.hex": "7b066b684db313a4d3d3dbb9f6ef80d55b612832c7d3a8cd13220dae19319abe",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold2_2.hex": "7c9953f29382c19ad12e8fb7cc9dac041cf1c12ad2f1741abaee71e9052e78e7",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold6_1.hex": "8614a13e588e6b58b7e991c55e155dfabfc255ec7b835d701a55362c41b4bfd9",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/input1.hex": "353d5dfdefc2d292102f11cfb1e7fde9d2da6c1afca139589e72c1339a10e8fa",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold6_4.hex": "8fe4cd1e99f2969b1af15d5bcb7e5cb2bd71495aaa6630e7998d8f55091d42ca",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold3_3.hex": "10a7c659d94685f910f498019de88a1ca98f7c79d159a4a048c188c3c92947ed",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/params.hex": "142fdd8dc7747e73ad8380c5229c9baa89c48b914a891fef034de2f12449c974",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/sram1.hex": "cc4b5102b36b6ff5077b2247debc812bf392e4961cf4d4fa22dddd661165d673",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/input5.hex": "ae999ed0ffd0e4fec0e115ef0d7cf5f788789c372c5c3745eed6efc851d493e1",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold8_0.hex": "ebab8c2bc5e160bc3e87b73960533e1c3c33cf2f6a58c8b333256e4ce2c0a0e9",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/gold5_1.hex": "27d2e70a3b9c8fae96ba4ef57bb4b3f882986fb5d92e0a121b505f3d29b39ca6",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/inputs/images/sram8.hex": "9f667dba4f7be617853c59e5174c5ed033a40788c423758bafa93c2541f719cf"
+    },
+    "changed_during_run": [],
+    "jtag_mhz": 10,
+    "sdf": false,
+    "summaries": [
+      "CHIP JTAG PASS checks=34"
+    ]
+  },
+  "limitations": [
+    "Four matched PVT views with typical captable only; qualified RCmin/RCmax unavailable.",
+    "No AOCV/POCV, EM/IR or postDummy PEX/STA signoff claim.",
+    "Gate JTAG is zero delay without SDF; time-zero IO BUS CONFLICT diagnostic retained in gate_jtag_run.rpt."
+  ],
+  "receipt_sha256": {
+    "manifest.json": "b6e641d716ef3fede9c84e79fe91fae71580f66f2315daa48e23aa6dee8310bf",
+    "mcmm/recipes_sha256.json": "5a29fb2fcc452bb761ebe577b995a9c52cd29cdbf32d1dcb77b67f4b33ed0f2e",
+    "signoff_input_ready.json": "ed88a5862108e1b92187739624cd77be8471df789b8f9950792972c4b7a4db4c"
+  },
+  "core_physical_closure": {
+    "passed": true,
+    "scope": "Core reports only; native IO notices and whole-chip closure remain separate. Not foundry signoff."
+  },
+  "whole_chip_conservative_closure": {
+    "passed": false,
+    "scope": "Conservative check of available final reports, separate from stage command completion. Native IO rail warnings remain explicit; this is not foundry signoff."
+  },
+  "export_integrity_passed": true,
+  "exported_artifacts_sha256": {
+    "mynpu/pnr/outputs/12_route.def": "3982a6ef0e3f084b0a64a4297a3dc6307404cefb157c2a4282af58da8e89a6e1",
+    "mynpu/pnr/outputs/08_post_tie.v": "46716feeacde784813d06b41c6cfaba1246740beec2ae35329d0c330299b124a",
+    "mynpu/pnr/outputs/io_optimized.io": "866312c97870f4e5287028a637c9a7aabf8c71095c75f4c224aee187250727ec",
+    "mynpu/pnr/outputs/07_io_optimized.def": "c00b1dd64af392ad7ff5fcbdedd92e1e553c7fd4b77d5255fb40604028bdd8f4",
+    "mynpu/pnr/outputs/tie_supply_exclude.txt": "48d6fc735ddd8a671ad0293c265b0e49fef3f8f524cac45a8bf5d939a14e4422",
+    "mynpu/pnr/outputs/io_registration.io": "866312c97870f4e5287028a637c9a7aabf8c71095c75f4c224aee187250727ec",
+    "mynpu/pnr/outputs/03_io_connected.v": "a0c25d92d823141c1cb4886fcfbd1fcdbc4ca36a4193cce92ed478a765aab31a",
+    "mynpu/pnr/outputs/pad_endpoints.tsv": "22d04c2bd8608432478bfad29197138f8bf1b03f025b58640d57510c103dd3aa",
+    "mynpu/pnr/outputs/05_sram_power.def": "e00507965e298027174f73d329559ba2847147ba5614214cece2bed638b311db",
+    "mynpu/pnr/outputs/pad_moves.json": "6130df07f40e97cc545333287b64dfe62bd77a22dd22b61bd445ab53fb45c329",
+    "mynpu/pnr/outputs/06_powerplan.def": "d90e956362f3b8c56f157d1c4ec113134037b1dc3d4bd16eec63d1a00bee5acb",
+    "mynpu/pnr/outputs/pad_moves.tcl": "f4f711a3effbbed1e9ae2ce98c6090c789acce189befa91b1f7dda524a27cd63",
+    "mynpu/pnr/outputs/io_registered.io": "dff3e699dc6fd9f683d22b6d14e81880530ce0e13d242112ee1eedc72bffbd08",
+    "mynpu/pnr/outputs/constrained_pad_plan.tcl": "f4f711a3effbbed1e9ae2ce98c6090c789acce189befa91b1f7dda524a27cd63",
+    "mynpu/pnr/outputs/03_io_floorplan.def": "047933c7fd2954dcbb463a625f374521b5c00b851c80c56b49343ccda96bdba7",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.func_ss_io.sdf.gz": "10dfb25a0c02a4eb10713ce39ec856abefe4fdad1243954cfd9990ef28258e4d",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.func_tt_io.spef.gz": "7199405eadc35e8f800a74fcd4a1c68dca865a31014216fe7bc23689a6003e59",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.func_ff0_io.spef.gz": "72024e194a5af409b706cab48b299686c92c4c363fa1a67a03ace89c3923bf5a",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.lef": "7550bed540aaaa5915bf49908e04ade9101e24dd5ee1808f5ecc6aec8502082c",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.path_adjust.tcl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.flat_lvs.v": "6af4e2420ead6c407ded97f8a9a7bef68b2bfe6fa8ee17217709f8a1a3a81c72",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.sdc": "250a0723f18f58ae0b5c1a8f419f9b2108abdc2949f13f6efcd8fee8796a0de3",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.func_tt_io.sdf.gz": "3997b86152ddfd0b17f1e524b2ba56e942da93c404a870cd08079f8f0ed5bfd4",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.spef.gz": "f40318bafab47a03d84e5430a5e2fdb8e8117fb5331fe5d4e59e7696949be2ce",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.func_ss_io.spef.gz": "1a6d023d8d7a4ac2d4df29c7fd69797710f9214eb3eabf5300bd74ae434f88bd",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.func_ff0_io.sdf.gz": "11e809a3bed5f771e8c7081d384005f4878ae8c489805c646ea085aae281ba18",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.func_ffm40_io.spef.gz": "52129447b8230cf79b276b76329c1458e7bdca6d36f96b5985ab46c42de2d9ec",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.func_tt_io.sdc": "596c51a842aff5d376362cf242b6470c35d281f98264cbfdd6f79f8ac8250e3c",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.def": "ae8a7646c8ea992ed86afa56cc2bcc129eaf4786ad134c9e6642f21b8f082580",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.gds.gz": "38ed24e6bbf745b9923104bc4bfec967504129894f584bcb7a0d3cd9d52e9ed1",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.hier_postpnr.v": "cfbc669da2912c14ce430a1369b9c09fb0bf14ef3e321bf45793913bb5e99512",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.func_ff0_io.sdc": "4ba134ee652f21031d767428302d9177272e672bc2a937cbe45b203c41b20fe9",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.func_ss_io.sdc": "3f4e350b5a911d53d89b5f13785e97a08d4edc788eae72c8618b75b630b817b5",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.func_ffm40_io.sdf.gz": "943f242be4d973367e8b50567984f6419907a2147e2910a7f79f6462b9a6c698",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.func_ffm40_io.sdc": "60a5aed52e1452a18b4ba1243e438d663e45d1e3b22421e9a7c975be3377c81b",
+    "mynpu/pnr/outputs/final/mynpu_asic_top.sdf.gz": "22f7d2d9b4edc5b0bf366dc14e7dd5123c1e05ea9031ebbf05c0788aca7271ec"
+  },
+  "lab5_validation": {
+    "run": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2",
+    "source_pnr_run": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr",
+    "input_sha256": {
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/outputs/final/mynpu_asic_top.gds.gz": "38ed24e6bbf745b9923104bc4bfec967504129894f584bcb7a0d3cd9d52e9ed1",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/outputs/final/mynpu_asic_top.flat_lvs.v": "6af4e2420ead6c407ded97f8a9a7bef68b2bfe6fa8ee17217709f8a1a3a81c72",
+      "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/outputs/final/mynpu_asic_top.def": "ae8a7646c8ea992ed86afa56cc2bcc129eaf4786ad134c9e6642f21b8f082580"
+    },
+    "stage_commands_completed": {
+      "v2lvs": true,
+      "streamin_exact": true,
+      "build_layout": true,
+      "pre_streamout": true,
+      "drc_pre": true,
+      "dummy_metal": true,
+      "dummy_od_po": true,
+      "merge": true,
+      "init_final": true,
+      "final_streamin": true,
+      "lvs_strict": true,
+      "lvs_teaching": true,
+      "drc_post": true,
+      "antenna": true,
+      "wb": true
+    },
+    "drc": {
+      "report": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/drc_post/summary.rpt",
+      "sha256": "e9e33204ce649d7a19a8d10ff588ffb3fde94e80de37cd220899749e5cf504e0",
+      "checks": 523,
+      "hierarchical_results": 2433,
+      "expanded_results": 21777,
+      "nonzero": [
+        {
+          "rule": "ESD.24g",
+          "hierarchical": 30,
+          "expanded": 270
+        },
+        {
+          "rule": "ESD.25g",
+          "hierarchical": 2384,
+          "expanded": 21456
+        },
+        {
+          "rule": "LUP.3.3g_3.3V",
+          "hierarchical": 1,
+          "expanded": 9
+        },
+        {
+          "rule": "LUP.5.3g_3.3V",
+          "hierarchical": 16,
+          "expanded": 40
+        },
+        {
+          "rule": "MOM.R.2",
+          "hierarchical": 1,
+          "expanded": 1
+        },
+        {
+          "rule": "DRM.R.1",
+          "hierarchical": 1,
+          "expanded": 1
+        }
+      ],
+      "course_exclusions": [
+        "DRM",
+        "ESD",
+        "MOM",
+        "LUP"
+      ],
+      "remaining_after_course_exclusions": [],
+      "course_passed": true
+    },
+    "teaching_lvs": {
+      "report": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/lvs/report.rpt",
+      "sha256": "4443685dd83b23f3154a56dde1e8ba822f474b989e62d7a913d4911d22dc1ba5",
+      "correct": true,
+      "full_property_checks": 605,
+      "split_gates": true,
+      "resistor_tolerance": [
+        "3.48"
+      ],
+      "transformed_counts": {
+        "Ports": {
+          "layout": 14,
+          "source": 14
+        },
+        "Nets": {
+          "layout": 338496,
+          "source": 338496
+        },
+        "Total Inst": {
+          "layout": 505569,
+          "source": 505569
+        }
+      },
+      "warnings": [
+        "\n\n  Warning:  Unbalanced smashed mosfets were matched.",
+        "  Warning:  Ambiguity points were found and resolved arbitrarily."
+      ]
+    },
+    "strict_lvs": {
+      "report": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/lvs_strict/report.rpt",
+      "sha256": "c342a34d216fcc4a98013adfde7fe5740500d0d3a58bd63cb44b1e8f3f2ae99f",
+      "correct": false,
+      "full_property_checks": 605,
+      "split_gates": true,
+      "resistor_tolerance": [
+        "0"
+      ],
+      "transformed_counts": {
+        "Ports": {
+          "layout": 14,
+          "source": 14
+        },
+        "Nets": {
+          "layout": 338496,
+          "source": 338496
+        },
+        "Total Inst": {
+          "layout": 505569,
+          "source": 505569
+        }
+      },
+      "warnings": [
+        "  Warning:  Ambiguity points were found and resolved arbitrarily.",
+        "  Warning:  Unbalanced smashed mosfets were matched."
+      ],
+      "io_pr_property_errors": 51
+    },
+    "erc": {
+      "report": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/lvs/erc.summary",
+      "sha256": "e9b8d50dd02f6ccf8d9837faa7f3b19dd79eade58a8ae48820cda325043128be",
+      "checks": 12,
+      "hierarchical_results": 7,
+      "expanded_results": 977,
+      "nonzero": [
+        {
+          "rule": "mnpg",
+          "hierarchical": 4,
+          "expanded": 832
+        },
+        {
+          "rule": "floating.nxwell_float",
+          "hierarchical": 1,
+          "expanded": 72
+        },
+        {
+          "rule": "floating.psub_float",
+          "hierarchical": 1,
+          "expanded": 1
+        },
+        {
+          "rule": "npvss49",
+          "hierarchical": 1,
+          "expanded": 72
+        }
+      ]
+    },
+    "antenna": {
+      "report": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/antenna/summary.rpt",
+      "sha256": "d74e38a718a2168a585fde74d76278ed96c959aeb7e620c6209c7460f7977bba",
+      "checks": 62,
+      "hierarchical_results": 0,
+      "expanded_results": 0,
+      "nonzero": []
+    },
+    "wire_bond": {
+      "report": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/wb/summary.rpt",
+      "sha256": "a8c81de4799aec87a13ecf05b9596ad8409081796fb8766b9c56928179aa5d44",
+      "checks": 64,
+      "hierarchical_results": 0,
+      "expanded_results": 0,
+      "nonzero": []
+    },
+    "course_checks_except_erc_review_passed": true,
+    "foundry_signoff_passed": false,
+    "limitations": [
+      "Course DRC exclusions and teaching resistor tolerance remain explicit.",
+      "Strict IO resistor properties and ERC findings require review.",
+      "No postDummy PEX/STA, qualified RCmin/RCmax or EM/IR signoff."
+    ]
+  },
+  "foundry_signoff_passed": false
+}

@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "phases": {
+    "final_setup": {
+      "summary": {
+        "wns_ns": 0.043,
+        "tns_ns": 0.0,
+        "violating_paths": 0.0
+      },
+      "views": {
+        "func_ss_io": {
+          "worst_reported_slack_ns": 0.043,
+          "reported_paths": 100,
+          "passed": true,
+          "sha256": {
+            "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_setup/func_ss_io/mynpu_asic_top_postRoute_all.tarpt.gz": "a50de95e73c8542b3ef5fc922a2b9fa11e329551040253af1f052c4811094179"
+          }
+        },
+        "func_tt_io": {
+          "worst_reported_slack_ns": 5.866,
+          "reported_paths": 100,
+          "passed": true,
+          "sha256": {
+            "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_setup/func_tt_io/mynpu_asic_top_postRoute_all.tarpt.gz": "65d64ec5e6b249cc116ed4a82adaf5763f4aacbeb3aebd4c35b66521b1d6756a"
+          }
+        },
+        "func_ff0_io": {
+          "worst_reported_slack_ns": 7.071,
+          "reported_paths": 100,
+          "passed": true,
+          "sha256": {
+            "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_setup/func_ff0_io/mynpu_asic_top_postRoute_all.tarpt.gz": "208d798f9fd0160bb59bf8b6b10fa1862201f7c192d62a30fac7b2b1d00fc807"
+          }
+        },
+        "func_ffm40_io": {
+          "worst_reported_slack_ns": 7.202,
+          "reported_paths": 100,
+          "passed": true,
+          "sha256": {
+            "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_setup/func_ffm40_io/mynpu_asic_top_postRoute_all.tarpt.gz": "584c15f325fb4cf4d60e0e2452ae3bc715401cbe9e5fc3b211351ed5fb1b2d36"
+          }
+        }
+      },
+      "passed": true
+    },
+    "final_hold": {
+      "summary": {
+        "wns_ns": 0.2,
+        "tns_ns": 0.0,
+        "violating_paths": 0.0
+      },
+      "views": {
+        "func_ss_io": {
+          "worst_reported_slack_ns": 0.212,
+          "reported_paths": 100,
+          "passed": true,
+          "sha256": {
+            "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_hold/func_ss_io/mynpu_asic_top_postRoute_all_hold.tarpt.gz": "47c4b141599a25be3c6e222a854d307a137a85cf0efdaf8fd23cf967afc8c3e6"
+          }
+        },
+        "func_tt_io": {
+          "worst_reported_slack_ns": 0.283,
+          "reported_paths": 100,
+          "passed": true,
+          "sha256": {
+            "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_hold/func_tt_io/mynpu_asic_top_postRoute_all_hold.tarpt.gz": "9272259cb6beeee11c1ea4c2ea3202d81d1eedb4db0da8f92a7682fc73cf2a70"
+          }
+        },
+        "func_ff0_io": {
+          "worst_reported_slack_ns": 0.216,
+          "reported_paths": 100,
+          "passed": true,
+          "sha256": {
+            "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_hold/func_ff0_io/mynpu_asic_top_postRoute_all_hold.tarpt.gz": "7ad894cd8cb84ce672e984a469dad32b2544094b3dd461c70973fb3ac289d60d"
+          }
+        },
+        "func_ffm40_io": {
+          "worst_reported_slack_ns": 0.2,
+          "reported_paths": 100,
+          "passed": true,
+          "sha256": {
+            "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/reports/final_hold/func_ffm40_io/mynpu_asic_top_postRoute_all_hold.tarpt.gz": "2252742e31ba5c152c4119c664e97223f70e4f3a5f0d2ef360038f41ec822f33"
+          }
+        }
+      },
+      "passed": true
+    }
+  },
+  "scope": "Matched four-PVT STA with available typical captable at each temperature. Not qualified RCmin/RCmax, statistical OCV, or EM/IR signoff."
+}

@@ -1,0 +1,9 @@
+{
+  "input_sha256": {
+    "/home/s2400012841/chip-fullstack-2026/eda-runs/20261203-tt-ring2-gap1/mynpu/pnr/outputs/final/mynpu_asic_top.gds.gz": "d8f8cabf7bf1b8318df0b7e5f8d7a44ddb5a7c7d08f231f90d7b1130413e39fc",
+    "/home/s2400012841/chip-fullstack-2026/eda-runs/20261203-tt-ring2-gap1/mynpu/pnr/outputs/final/mynpu_asic_top.flat_lvs.v": "65b39a29dba590f1aa5d32ff2e29641c5def54276788f23079ecd40c9025bf73",
+    "/home/s2400012841/chip-fullstack-2026/eda-runs/20261203-tt-ring2-gap1/mynpu/pnr/outputs/final/mynpu_asic_top.def": "7c334035c65b767dfcf9e871b5502632ddaa7a874aef0ed5a62e2863fcb3ae27"
+  },
+  "checkpoint": "17_low_clean",
+  "known_ss_setup_wns_ns": -2.347
+}

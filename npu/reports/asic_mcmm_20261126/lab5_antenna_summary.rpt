@@ -1,0 +1,167 @@
+
+
+==================================================================================
+=== CALIBRE::DRC-H SUMMARY REPORT
+===
+Execution Date/Time:       Thu Nov 26 05:10:41 2026
+Calibre Version:           v2022.3_17.8    Fri Jul 1 14:37:26 PDT 2022
+Rule File Pathname:        /home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/rules/post.ant
+Rule File Title:           
+Layout System:             GDS
+Layout Path(s):            /home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/outputs/mynpu_asic_top_postDummy.gds
+Layout Primary Cell:       mynpu_asic_top_postDummy
+Current Directory:         /home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/antenna
+User Name:                 s2400012841
+Maximum Results/RuleCheck: ALL
+Maximum Result Vertices:   4096
+DRC Results Database:      /home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/antenna/results.db (ASCII)
+Layout Depth:              ALL
+Text Depth:                PRIMARY
+Summary Report File:       /home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/antenna/summary.rpt (REPLACE)
+Geometry Flagging:         ACUTE = YES  SKEW = YES  ANGLED = NO  OFFGRID = YES
+                           NONSIMPLE POLYGON = YES  NONSIMPLE PATH = YES
+Excluded Cells:           
+CheckText Mapping:         ALL TEXT
+Layers:                    MEMORY-BASED
+Keep Empty Checks:         YES
+----------------------------------------------------------------------------------
+--- RUNTIME WARNINGS
+---
+Layer 16 contains unmapped objects and is the source layer of LAYER MAP == 16 DATATYPE == 2.
+Layer 16 contains unmapped objects and is the source layer of LAYER MAP == 16 DATATYPE == 1.
+Layer 18 contains unmapped objects and is the source layer of LAYER MAP == 18 DATATYPE == 2.
+Layer 18 contains unmapped objects and is the source layer of LAYER MAP == 18 DATATYPE == 1.
+Layer 28 contains unmapped objects and is the source layer of LAYER MAP == 28 DATATYPE == 2.
+Layer 28 contains unmapped objects and is the source layer of LAYER MAP == 28 DATATYPE == 1.
+Layer 31 contains unmapped objects and is the source layer of LAYER MAP == 31 DATATYPE == 2.
+Layer 31 contains unmapped objects and is the source layer of LAYER MAP == 31 DATATYPE == 1.
+Layer 33 contains unmapped objects and is the source layer of LAYER MAP == 33 DATATYPE == 2.
+Layer 33 contains unmapped objects and is the source layer of LAYER MAP == 33 DATATYPE == 1.
+Layer 38 contains unmapped objects and is the source layer of LAYER MAP == 38 DATATYPE == 2.
+Layer 38 contains unmapped objects and is the source layer of LAYER MAP == 38 DATATYPE == 1.
+OFFGRID vertex on layer POLYi at location (17.9175,3.78) in cell FILL64BWP7T.
+OFFGRID vertex on layer POLYi at location (17.9175,0.14) in cell FILL64BWP7T.
+OFFGRID vertex on layer POLYi at location (17.9175,3.78) in cell FILL64BWP7T.
+OFFGRID vertex on layer POLYi at location (17.9175,0.14) in cell FILL64BWP7T.
+----------------------------------------------------------------------------------
+--- ORIGINAL LAYER STATISTICS
+---
+LAYER M1DMY ...... TOTAL Original Geometry Count = 12976  (12976)
+LAYER M1SLOTi .... TOTAL Original Geometry Count = 0      (0)
+LAYER M1i ........ TOTAL Original Geometry Count = 6637   (5907189)
+LAYER M2DMY ...... TOTAL Original Geometry Count = 55868  (55868)
+LAYER M2SLOTi .... TOTAL Original Geometry Count = 0      (0)
+LAYER M2i ........ TOTAL Original Geometry Count = 566334 (4374513)
+LAYER M3DMY ...... TOTAL Original Geometry Count = 29257  (29257)
+LAYER M3SLOTi .... TOTAL Original Geometry Count = 0      (0)
+LAYER M3i ........ TOTAL Original Geometry Count = 348943 (2926055)
+LAYER M4DMY ...... TOTAL Original Geometry Count = 45853  (45853)
+LAYER M4SLOTi .... TOTAL Original Geometry Count = 0      (0)
+LAYER M4i ........ TOTAL Original Geometry Count = 188203 (1647797)
+LAYER M5DMY ...... TOTAL Original Geometry Count = 122943 (122943)
+LAYER M5SLOTi .... TOTAL Original Geometry Count = 0      (0)
+LAYER M5i ........ TOTAL Original Geometry Count = 74581  (209103)
+LAYER M6DMY ...... TOTAL Original Geometry Count = 246956 (246956)
+LAYER M6SLOTi .... TOTAL Original Geometry Count = 0      (0)
+LAYER M6i ........ TOTAL Original Geometry Count = 16886  (50029)
+LAYER MDDMY ...... TOTAL Original Geometry Count = 0      (0)
+LAYER MDSLOTi .... TOTAL Original Geometry Count = 0      (0)
+LAYER MDi ........ TOTAL Original Geometry Count = 0      (0)
+LAYER CMM5i ...... TOTAL Original Geometry Count = 0      (0)
+LAYER CTM5i ...... TOTAL Original Geometry Count = 0      (0)
+LAYER VIA5i ...... TOTAL Original Geometry Count = 276    (94835)
+LAYER POLYi ...... TOTAL Original Geometry Count = 13541  (976745)
+LAYER ODi ........ TOTAL Original Geometry Count = 7131   (2970945)
+LAYER VIA1i ...... TOTAL Original Geometry Count = 2755   (2448051)
+LAYER VIA2i ...... TOTAL Original Geometry Count = 2364   (1684540)
+LAYER VIA3i ...... TOTAL Original Geometry Count = 11449  (2518974)
+LAYER VIA4i ...... TOTAL Original Geometry Count = 1900   (197995)
+LAYER VIADi ...... TOTAL Original Geometry Count = 0      (0)
+LAYER NWi ........ TOTAL Original Geometry Count = 412    (256312)
+LAYER NPi ........ TOTAL Original Geometry Count = 631    (280143)
+LAYER PPi ........ TOTAL Original Geometry Count = 603    (277311)
+LAYER DNWi ....... TOTAL Original Geometry Count = 0      (0)
+LAYER OD2i ....... TOTAL Original Geometry Count = 41     (2453)
+LAYER COi ........ TOTAL Original Geometry Count = 18018  (5780972)
+LAYER CTM2i ...... TOTAL Original Geometry Count = 0      (0)
+LAYER CTM3i ...... TOTAL Original Geometry Count = 0      (0)
+LAYER CTM4i ...... TOTAL Original Geometry Count = 0      (0)
+LAYER CMM2i ...... TOTAL Original Geometry Count = 0      (0)
+LAYER CMM3i ...... TOTAL Original Geometry Count = 0      (0)
+LAYER CMM4i ...... TOTAL Original Geometry Count = 0      (0)
+LAYER SICR_V1i ... TOTAL Original Geometry Count = 0      (0)
+LAYER M0i ........ TOTAL Original Geometry Count = 0      (0)
+LAYER MSIi ....... TOTAL Original Geometry Count = 0      (0)
+----------------------------------------------------------------------------------
+--- RULECHECK RESULTS STATISTICS
+---
+RULECHECK A.R.1.POLY ............ TOTAL Result Count = 0 (0)
+RULECHECK A.R.4.CO .............. TOTAL Result Count = 0 (0)
+RULECHECK A.R.2_A.R.3.M1 ........ TOTAL Result Count = 0 (0)
+RULECHECK A.R.5_A.R.6.VIA1i ..... TOTAL Result Count = 0 (0)
+RULECHECK A.R.2_A.R.3.M2 ........ TOTAL Result Count = 0 (0)
+RULECHECK A.R.5_A.R.6.VIA2i ..... TOTAL Result Count = 0 (0)
+RULECHECK A.R.2_A.R.3.M3 ........ TOTAL Result Count = 0 (0)
+RULECHECK A.R.5_A.R.6.VIA3i ..... TOTAL Result Count = 0 (0)
+RULECHECK A.R.2_A.R.3.M4 ........ TOTAL Result Count = 0 (0)
+RULECHECK A.R.5_A.R.6.VIA4i ..... TOTAL Result Count = 0 (0)
+RULECHECK A.R.2_A.R.3.M5 ........ TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.5.M5_CBM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.5_A.R.6.VIAt ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.R.1_CBM ..... TOTAL Result Count = 0 (0)
+RULECHECK A.R.2_A.R.3.M6 ........ TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.1.M6.CBM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.1.M6.CTM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.2.M6.CTM.A .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.2.M6.CTM.B .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.2.M6.CBM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.3.M6.CTM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.3.M6.CBM.A .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.3.M6.CBM.B .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.4.M6.CTM.A .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.4.M6.CTM.B .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.4.M6.CBM.A .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.4.M6.CBM.B .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.5.M6_CTM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.5.M6_CBM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.5_A.R.6.VIAD ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.1.MD.CBM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.1.MD.CTM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.2.MD.CTM.A .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.2.MD.CTM.B .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.2.MD.CBM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.3.MD.CTM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.3.MD.CBM.A .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.3.MD.CBM.B .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.4.MD.CTM.A .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.4.MD.CTM.B .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.4.MD.CBM.A .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.4.MD.CBM.B .... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.5.MD_CTM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.5.MD_CBM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.6.MD_CTM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.MIM.6.MD_CBM ...... TOTAL Result Count = 0 (0)
+RULECHECK A.R.2_A.R.3.MD ........ TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.CTM.1 ....... TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.CMM.1 ....... TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.CMM.2 ....... TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.CBM.1 ....... TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.CTM.2 ....... TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.CMM.3 ....... TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.CMM.4 ....... TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.CBM.2 ....... TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.R.1_A_CTM ... TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.R.1_B_CTM ... TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.R.1_C_CTM ... TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.R.1_A_CMM ... TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.R.1_B_CMM ... TOTAL Result Count = 0 (0)
+RULECHECK A.R.3DMIM.R.1_C_CMM ... TOTAL Result Count = 0 (0)
+RULECHECK DNW.R.7 ............... TOTAL Result Count = 0 (0)
+----------------------------------------------------------------------------------
+--- SUMMARY
+---
+TOTAL CPU Time:                  128
+TOTAL REAL Time:                 44
+TOTAL Original Layer Geometries: 1774558 (33117815)
+TOTAL DRC RuleChecks Executed:   62
+TOTAL DRC Results Generated:     0 (0)

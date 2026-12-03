@@ -1,0 +1,182 @@
+{
+  "run": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2",
+  "source_pnr_run": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr",
+  "input_sha256": {
+    "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/outputs/final/mynpu_asic_top.gds.gz": "38ed24e6bbf745b9923104bc4bfec967504129894f584bcb7a0d3cd9d52e9ed1",
+    "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/outputs/final/mynpu_asic_top.flat_lvs.v": "6af4e2420ead6c407ded97f8a9a7bef68b2bfe6fa8ee17217709f8a1a3a81c72",
+    "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-margin-pnr/mynpu/pnr/outputs/final/mynpu_asic_top.def": "ae8a7646c8ea992ed86afa56cc2bcc129eaf4786ad134c9e6642f21b8f082580"
+  },
+  "stage_commands_completed": {
+    "v2lvs": true,
+    "streamin_exact": true,
+    "build_layout": true,
+    "pre_streamout": true,
+    "drc_pre": true,
+    "dummy_metal": true,
+    "dummy_od_po": true,
+    "merge": true,
+    "init_final": true,
+    "final_streamin": true,
+    "lvs_strict": true,
+    "lvs_teaching": true,
+    "drc_post": true,
+    "antenna": true,
+    "wb": true
+  },
+  "drc": {
+    "report": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/drc_post/summary.rpt",
+    "sha256": "e9e33204ce649d7a19a8d10ff588ffb3fde94e80de37cd220899749e5cf504e0",
+    "checks": 523,
+    "hierarchical_results": 2433,
+    "expanded_results": 21777,
+    "nonzero": [
+      {
+        "rule": "ESD.24g",
+        "hierarchical": 30,
+        "expanded": 270
+      },
+      {
+        "rule": "ESD.25g",
+        "hierarchical": 2384,
+        "expanded": 21456
+      },
+      {
+        "rule": "LUP.3.3g_3.3V",
+        "hierarchical": 1,
+        "expanded": 9
+      },
+      {
+        "rule": "LUP.5.3g_3.3V",
+        "hierarchical": 16,
+        "expanded": 40
+      },
+      {
+        "rule": "MOM.R.2",
+        "hierarchical": 1,
+        "expanded": 1
+      },
+      {
+        "rule": "DRM.R.1",
+        "hierarchical": 1,
+        "expanded": 1
+      }
+    ],
+    "course_exclusions": [
+      "DRM",
+      "ESD",
+      "MOM",
+      "LUP"
+    ],
+    "remaining_after_course_exclusions": [],
+    "course_passed": true
+  },
+  "teaching_lvs": {
+    "report": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/lvs/report.rpt",
+    "sha256": "4443685dd83b23f3154a56dde1e8ba822f474b989e62d7a913d4911d22dc1ba5",
+    "correct": true,
+    "full_property_checks": 605,
+    "split_gates": true,
+    "resistor_tolerance": [
+      "3.48"
+    ],
+    "transformed_counts": {
+      "Ports": {
+        "layout": 14,
+        "source": 14
+      },
+      "Nets": {
+        "layout": 338496,
+        "source": 338496
+      },
+      "Total Inst": {
+        "layout": 505569,
+        "source": 505569
+      }
+    },
+    "warnings": [
+      "\n\n  Warning:  Unbalanced smashed mosfets were matched.",
+      "  Warning:  Ambiguity points were found and resolved arbitrarily."
+    ]
+  },
+  "strict_lvs": {
+    "report": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/lvs_strict/report.rpt",
+    "sha256": "c342a34d216fcc4a98013adfde7fe5740500d0d3a58bd63cb44b1e8f3f2ae99f",
+    "correct": false,
+    "full_property_checks": 605,
+    "split_gates": true,
+    "resistor_tolerance": [
+      "0"
+    ],
+    "transformed_counts": {
+      "Ports": {
+        "layout": 14,
+        "source": 14
+      },
+      "Nets": {
+        "layout": 338496,
+        "source": 338496
+      },
+      "Total Inst": {
+        "layout": 505569,
+        "source": 505569
+      }
+    },
+    "warnings": [
+      "  Warning:  Ambiguity points were found and resolved arbitrarily.",
+      "  Warning:  Unbalanced smashed mosfets were matched."
+    ],
+    "io_pr_property_errors": 51
+  },
+  "erc": {
+    "report": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/lvs/erc.summary",
+    "sha256": "e9b8d50dd02f6ccf8d9837faa7f3b19dd79eade58a8ae48820cda325043128be",
+    "checks": 12,
+    "hierarchical_results": 7,
+    "expanded_results": 977,
+    "nonzero": [
+      {
+        "rule": "mnpg",
+        "hierarchical": 4,
+        "expanded": 832
+      },
+      {
+        "rule": "floating.nxwell_float",
+        "hierarchical": 1,
+        "expanded": 72
+      },
+      {
+        "rule": "floating.psub_float",
+        "hierarchical": 1,
+        "expanded": 1
+      },
+      {
+        "rule": "npvss49",
+        "hierarchical": 1,
+        "expanded": 72
+      }
+    ]
+  },
+  "antenna": {
+    "report": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/antenna/summary.rpt",
+    "sha256": "d74e38a718a2168a585fde74d76278ed96c959aeb7e620c6209c7460f7977bba",
+    "checks": 62,
+    "hierarchical_results": 0,
+    "expanded_results": 0,
+    "nonzero": []
+  },
+  "wire_bond": {
+    "report": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261126-ss-mcmm-lab5-r2/wb/summary.rpt",
+    "sha256": "a8c81de4799aec87a13ecf05b9596ad8409081796fb8766b9c56928179aa5d44",
+    "checks": 64,
+    "hierarchical_results": 0,
+    "expanded_results": 0,
+    "nonzero": []
+  },
+  "course_checks_except_erc_review_passed": true,
+  "foundry_signoff_passed": false,
+  "limitations": [
+    "Course DRC exclusions and teaching resistor tolerance remain explicit.",
+    "Strict IO resistor properties and ERC findings require review.",
+    "No postDummy PEX/STA, qualified RCmin/RCmax or EM/IR signoff."
+  ]
+}

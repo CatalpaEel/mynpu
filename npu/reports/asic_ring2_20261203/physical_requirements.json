@@ -1,0 +1,20 @@
+{
+  "sealring_outer_bbox_um": [
+    -15,
+    -15,
+    1965,
+    1965
+  ],
+  "minimum_actual_inner_clearance_um": 1,
+  "pnr_die_um": 1950,
+  "ring_width_um": 2,
+  "ring_spacing_um": 2,
+  "ring_offset_um": 2,
+  "core_box_um": [
+    130.48,
+    129.36,
+    1819.84,
+    1819.84
+  ],
+  "evidence": "Original sealring edge master at x=0 has PIMP inner edge x=-4.82um; final all-layer clearance still requires audit"
+}

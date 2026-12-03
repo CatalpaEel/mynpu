@@ -135,7 +135,7 @@ module npu_data_regfile #(
           gather_gnt_o[p] |= broadcast_mask[b][p];
         end
       end
-      bank_data[b] = words[b][read_row[b]];
+
       if (read_bank[b] && !gather_take[b]) begin
         next_valid[h] = 1;
         next_data[h] |= bank_data[b];
@@ -152,10 +152,20 @@ module npu_data_regfile #(
       end
   end
   for (genvar b = 0; b < 8; b++) begin : g_bank
-    always_ff @(posedge clk_i)
-      if (write_bank[b])
-        for (int k = 0; k < 4; k++)
-          if (write_be[b][k]) words[b][write_row[b]][k*8+:8] <= write_data[b][k*8+:8];
+    // Share row decoding across all 32 read bits.
+    logic [RF_BANK_WORDS/4-1:0] read_select;
+    for (genvar row = 0; row < RF_BANK_WORDS/4; row++) begin : g_row
+      assign read_select[row] = read_row[b] == ROW_BITS'(row);
+      always_ff @(posedge clk_i)
+        if (write_bank[b] && write_row[b] == ROW_BITS'(row))
+          for (int k = 0; k < 4; k++)
+            if (write_be[b][k]) words[b][row][k*8+:8] <= write_data[b][k*8+:8];
+    end
+    always_comb begin
+      bank_data[b] = 0;
+      for (int row = 0; row < RF_BANK_WORDS/4; row++)
+        bank_data[b] |= words[b][row] & {32{read_select[row]}};
+    end
     always_ff @(posedge clk_i or negedge rst_ni)
       if (!rst_ni) begin
         prefer_gather[b] <= 0;

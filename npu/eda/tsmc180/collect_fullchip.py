@@ -7,6 +7,8 @@ import json
 import re
 from pathlib import Path
 
+from mcmm.collect_timing import collect as collect_mcmm_timing
+
 ROOT = Path(__file__).resolve().parents[3]
 p = argparse.ArgumentParser(description=__doc__)
 p.add_argument("--run", type=Path, required=True)
@@ -137,7 +139,8 @@ report = {
         str(f.relative_to(r)): sha(f) for f in (out / "reports").rglob("*") if f.is_file()
     },
     "limitations": [
-        "TT single corner with captable RC, not multi-corner signoff.",
+        ("Four matched PVT views with typical captable RC only; not qualified RCmin/RCmax or statistical OCV signoff."
+         if m.get("pvt_scope") or m.get("mcmm") else "TT single corner with captable RC, not multi-corner signoff."),
         "Native IO supply rails exist inside abutting library GDS cells and can be reported as no routing by Innovus; report this separately and audit IO geometry.",
         "No foundry DRC/LVS/ESD/EMIR signoff is implied.",
     ],
@@ -186,6 +189,11 @@ report["core_physical_closure"] = {
     and "No Violations Found" in (out / "reports/13_final_antenna.rpt").read_text(),
     "scope": "Core reports only; native IO notices and whole-chip closure remain separate. Not foundry signoff.",
 }
+# An aggregate summary alone cannot prove that all requested PVT views ran.
+if m.get("pvt_scope") or m.get("mcmm"):
+    report["mcmm_timing"] = collect_mcmm_timing(out / "reports")
+    for closure in ("physical_closure", "core_physical_closure"):
+        report[closure]["passed"] = report[closure]["passed"] and report["mcmm_timing"]["passed"]
 report["core_nonfiller_area_mm2"] = (
     footprint["standard_area_um2"] + footprint["sram_area_um2"]
 ) / 1e6

@@ -108,7 +108,11 @@ def prepare_chip():
     run([sys.executable, REPO / 'npu/eda/tsmc180/prepare_chip.py', '--core', CORE, '--out', CHIP])
     for p in (LAB / 'templates/pnr').iterdir():
         if p.is_file():
-            shutil.copy2(p, CHIP / 'scripts' / p.name)
+            target = CHIP / 'scripts' / p.name
+            if p.suffix == '.tcl':
+                target.write_text(p.read_text().replace('@RUN_ROOT@', str(CHIP)))
+            else:
+                shutil.copy2(p, target)
     emit_chip_gui(CHIP)
     m = json.loads((CHIP / 'manifest.json').read_text())
     m['exercise'] = {'config': str(LAB / 'config.json'), 'script_templates': str(LAB / 'templates/pnr'), 'no_pnr_executed_at_preparation': True}

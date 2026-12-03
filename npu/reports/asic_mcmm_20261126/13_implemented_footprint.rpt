@@ -1,0 +1,10 @@
+# Placed bounding-box areas; standard includes clock/tie/tap/antenna support, excludes core fillers.
+# io_other is a sum of rectangles, not a union; IO/bond pads intentionally overlap.
+standard_count 91695
+standard_area_um2 1956076.864
+sram_count 2
+sram_area_um2 802887.1815
+fillers_count 19760
+fillers_area_um2 137281.2224
+io_other_count 322
+io_other_area_um2 1006515.2

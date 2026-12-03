@@ -9,6 +9,8 @@ if {[info exists env(FLOW_RESUME_FINISHED)] && $env(FLOW_RESUME_FINISHED) eq "1"
 setMultiCpuUsage -localCpu 8
 setDesignMode -process 180 -bottomRoutingLayer METAL2 -topRoutingLayer METAL6
 setAnalysisMode -analysisType onChipVariation -cppr both
+# Keep CTS skew; avoid further post-route clock movement while repairing data.
+setOptMode -usefulSkewPostRoute false
 setExtractRCMode -engine postRoute -effortLevel low -tQuantusForPostRoute false
 setPlaceMode -place_global_ignore_scan true -place_global_reorder_scan false
 setNanoRouteMode -drouteFixAntenna true -routeInsertAntennaDiode true -routeAntennaCellName ANTENNABWP7T
@@ -18,14 +20,14 @@ if {![string is double -strict $opt_max_density] || $opt_max_density <= 0 || $op
 setOptMode -maxDensity $opt_max_density
 if {[info exists env(FLOW_FIX_ROUTE_SETUP)] && $env(FLOW_FIX_ROUTE_SETUP) eq "1"} {
     # Reserve slack for incremental routing/extraction after cell optimization.
-    set setup_margin 0.75
+    set setup_margin 1.0
     if {[info exists env(FLOW_SETUP_MARGIN_NS)]} {set setup_margin $env(FLOW_SETUP_MARGIN_NS)}
     if {![string is double -strict $setup_margin] || $setup_margin < 0.0} {error "Invalid setup margin"}
     setOptMode -maxDensity $opt_max_density -setupTargetSlack $setup_margin -fixHoldAllowSetupTnsDegrade false
     optDesign -postRoute -setup -expandedViews -outDir $out/reports/postRoute_setupFix
 }
 if {[info exists env(FLOW_FIX_ROUTE_HOLD)] && $env(FLOW_FIX_ROUTE_HOLD) eq "1"} {
-    setOptMode -fixHoldAllowSetupTnsDegrade false -holdTargetSlack 0.02
+    setOptMode -fixHoldAllowSetupTnsDegrade false -holdTargetSlack 0.20
     optDesign -postRoute -hold -expandedViews -outDir $out/reports/postRoute_holdFix
 }
 globalNetConnect VDD -type pgpin -pin VDD -all
@@ -37,6 +39,10 @@ ecoRoute -target
 globalNetConnect VDD -type pgpin -pin VDD -all
 globalNetConnect VSS -type pgpin -pin VSS -all
 editTrim -nets {VDD VSS}
+# Ensure the M2 landing metal overlaps the pad-to-M5-ring via stacks.
+verifyConnectivity -type special -net {VDD VSS} -allPGPinPort -error 100000 -report $out/reports/13_pg_contact_input.rpt
+source $run_root/scripts/fix_pg_ring_contacts.tcl
+mynpu_pg_ring::repair $out/reports/13_pg_contact_input.rpt
 checkPlace $out/reports/13_final_place.rpt -ignoreOutOfCore
 verify_drc -check_only default -limit 100000 -report $out/reports/13_final_drc.rpt
 verifyConnectivity -type regular -error 100000 -report $out/reports/13_final_signal.rpt

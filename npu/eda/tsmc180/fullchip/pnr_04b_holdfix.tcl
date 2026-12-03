@@ -4,7 +4,8 @@ restoreDesign $out/checkpoints/10_post_cts.enc.dat mynpu_asic_top
 setMultiCpuUsage -localCpu 8
 setAnalysisMode -analysisType onChipVariation -cppr both
 setPlaceMode -place_global_ignore_scan true -place_global_reorder_scan false
-setOptMode -fixHoldAllowSetupTnsDegrade false
+source $run_root/scripts/release_timing_space.tcl
+setOptMode -maxDensity 0.97 -holdTargetSlack 0.20 -fixHoldAllowSetupTnsDegrade false
 optDesign -postCTS -hold -expandedViews -outDir $out/reports/postCTS_holdFix
 globalNetConnect VDD -type pgpin -pin VDD -all
 globalNetConnect VSS -type pgpin -pin VSS -all

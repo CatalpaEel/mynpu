@@ -95,6 +95,25 @@ with gzip.open(str(OUT / (top + ".sdf.gz")), "rt") as source:
 assert re.search(r'\(DESIGN\s+"' + top + r'"\)', sdf)
 sdf_cells = len(re.findall(r"\(CELL\s", sdf))
 assert sdf_cells > 1000
+pvt_exports = {}
+manifest = json.loads((ROOT / "manifest.json").read_text())
+if manifest.get("pvt_scope") or manifest.get("mcmm"):
+    for view in ("func_ss_io", "func_tt_io", "func_ff0_io", "func_ffm40_io"):
+        names = [top + "." + view + ext for ext in (".sdc", ".spef.gz", ".sdf.gz")]
+        assert all((OUT / name).is_file() and (OUT / name).stat().st_size > 0 for name in names), view
+        with gzip.open(OUT / names[1], "rt") as source:
+            lines = source.readlines()
+        assert any(line.startswith('*DESIGN "' + top + '"') for line in lines), view
+        nets = sum(line.startswith("*D_NET ") for line in lines)
+        ends = sum(line.strip() == "*END" for line in lines)
+        assert nets == ends and nets > 0, view
+        with gzip.open(OUT / names[2], "rt") as source:
+            view_sdf = source.read()
+        assert re.search(r'\(DESIGN\s+"' + top + r'"\)', view_sdf), view
+        cells_in_sdf = len(re.findall(r"\(CELL\s", view_sdf))
+        assert cells_in_sdf > 1000, view
+        pvt_exports[view] = {"spef_net_count": nets, "sdf_cell_count": cells_in_sdf,
+                             "files": {name: (OUT / name).stat().st_size for name in names}}
 flat = (OUT / (top + ".flat_lvs.v")).read_text()
 for line in re.findall(r"assign\s+([^;]+);", flat):
     assert not any(re.search(r"\b" + name + r"\b", line) for name in supplies), line
@@ -121,6 +140,7 @@ result = {
     "spef_net_count": spef_nets,
     "spef_end_count": spef_ends,
     "sdf_cell_count": sdf_cells,
+    "pvt_exports": pvt_exports,
     "ordinary_io_supply_term_count": len(power_terms),
     "files": {(top + suffix): (OUT / (top + suffix)).stat().st_size for suffix in required},
 }

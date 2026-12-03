@@ -77,10 +77,7 @@ module npu_mmio #(
   logic mat_event_blocked, vec_event_blocked, vec_extended_ok;
   logic [31:0] mp_q, me_q;
   logic [1:0] element_log2;
-  logic [31:0] a_words, b_words, d_words;
   logic [12:0] lda, ldb;
-  logic [20:0] a_span, b_span;
-  logic [17:0] d_span;
   logic vec_direct_ok, vec_program_ok;
   logic [31:0] vec_words;
   assign vec_words = vo_q[6] ? (vl_q + 3) >> 2 : vl_q;
@@ -134,27 +131,13 @@ module npu_mmio #(
   endfunction
   assign lda = mla_q != 0 ? mla_q : mf_q[0] ? {8'b0, mm_q[4:0]} : {4'b0, mk_q[8:0]};
   assign ldb = mlb_q != 0 ? mlb_q : mf_q[1] ? {4'b0, mk_q[8:0]} : {8'b0, mn_q[4:0]};
-  assign a_span=21'(8'((mf_q[0] ? mk_q[8:0]:mm_q[4:0])-1))*21'(lda)+21'(mf_q[0] ? mm_q[4:0] : mk_q[8:0]);
-  assign b_span=21'(8'((mf_q[1] ? mn_q[4:0]:mk_q[8:0])-1))*21'(ldb)+21'(mf_q[1] ? mk_q[8:0] : mn_q[4:0]);
   assign element_log2 = me_q == 1 ? 0 : me_q == 2 ? 1 : 2;
-  assign a_words = ((32'(a_span) << element_log2) + 3) >> 2;
-  assign b_words = ((32'(b_span) << element_log2) + 3) >> 2;
   assign ldc = mlc_q != 0 ? mlc_q : {8'b0, mn_q[4:0]};
-  assign d_span = 18'(5'(mm_q[4:0] - 5'd1)) * 18'(ldc) + 18'(mn_q[4:0]);
-  assign d_words = {14'b0, d_span};
-  assign mat_ok=mm_q>=1 && mm_q<=16 && mn_q>=1 && mn_q<=16 && mf_q<=7 && mp_q<=1 &&
-    (me_q==1 || me_q==2 || me_q==4) && (!mp_q || me_q>=2) &&
-    mk_q<=256 && ldc>=mn_q && (mk_q>=1 || mf_q[2]) && range_ok(
-      md_q, d_words
-  ) && (mk_q == 0 || (lda >= (mf_q[0] ? mm_q : mk_q) && ldb >= (mf_q[1] ? mk_q : mn_q) && range_ok(
-      ma_q, a_words
-  ) && range_ok(
-      mb_q, b_words
-  ) && !overlaps(
-      md_q, d_words, ma_q, a_words
-  ) && !overlaps(
-      md_q, d_words, mb_q, b_words
-  )));
+  // Software validates tensor bounds, aliasing, alignment and row strides.
+  // Submission checks only supported compute dimensions and encoding.
+  assign mat_ok = mm_q>=1 && mm_q<=16 && mn_q>=1 && mn_q<=16 &&
+    mf_q<=7 && mp_q<=1 && (me_q==1 || me_q==2 || me_q==4) &&
+    (!mp_q || me_q>=2) && mk_q<=256 && (mk_q>=1 || mf_q[2]);
   // Direct 32-bit operations; wide VPG1 operations are no longer accepted.
   // Former fused REQUANT encodings are deliberately rejected.
   assign vec_direct_ok = vl_q>=1 && vl_q<=4096 && (vo_q&32'hffffff20)==0

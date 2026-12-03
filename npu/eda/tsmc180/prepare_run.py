@@ -56,6 +56,7 @@ p.add_argument(
     help="Keep CPU and accelerator unit hierarchy for area attribution",
 )
 p.add_argument("--effort", choices=["low", "medium", "high"], default="medium")
+p.add_argument("--synth-corner", choices=["ss", "tt"], default="ss", help="Use matched standard/SRAM PVT; SS125C by default")
 a = p.parse_args()
 r = a.out.resolve()
 r.mkdir(parents=True, exist_ok=False)
@@ -82,10 +83,10 @@ manifest["npu/rtl/top/npu_soc.sv"] = hashlib.sha256(
 ).hexdigest()
 std = a.pdk / "tcb018gbwp7t_290a/TSMCHOME/digital"
 macro = a.macro.resolve()
-libs = [
-    std / "Front_End/timing_power_noise/NLDM/tcb018gbwp7t_270a/tcb018gbwp7ttc.lib",
-    macro / "RA1SHD_2048x32M8_tt_1p8_25C_syn.lib",
-]
+std_lib = "tcb018gbwp7twc.lib" if a.synth_corner == "ss" else "tcb018gbwp7ttc.lib"
+sram_lib = "RA1SHD_2048x32M8_ss_1p62_125C_syn.lib" if a.synth_corner == "ss" else "RA1SHD_2048x32M8_tt_1p8_25C_syn.lib"
+libs = [std / "Front_End/timing_power_noise/NLDM/tcb018gbwp7t_270a" / std_lib,
+        macro / sram_lib]
 lefs = [
     std / "Back_End/lef/tcb018gbwp7t_270a/lef/tcb018gbwp7t_6lm.lef",
     macro / "RA1SHD_2048x32M8.vclef",
@@ -109,6 +110,7 @@ lefs = [
             "synth_period_ns": a.synth_period,
             "report_period_ns": a.report_period,
             "effort": a.effort,
+            "synthesis_pvt": {"corner": a.synth_corner, "core_v": 1.62 if a.synth_corner == "ss" else 1.8, "temperature_C": 125 if a.synth_corner == "ss" else 25},
             "clock_gating": a.clock_gating,
             "local_irq_ids": {"matrix": 16, "vector": 17, "cnn": 18},
             "irq_done_ack_while_active": True,
@@ -123,8 +125,8 @@ lefs = [
             "execution_units": ["cnn", "matrix", "vector"],
             "cnn_loop_order": "row",
             "cnn_mac_lanes": 9,
-            "planned_pnr_width_um": 2000,
-            "planned_pnr_height_um": 2000,
+            "planned_pnr_width_um": 1950,
+            "planned_pnr_height_um": 1950,
             "cell_area_budget_mm2": 3,
             "cnn_queue_depth": a.cnn_queue_depth,
             "cnn_command_scope": "software-masked tile of one output channel, 1..16 positions",
@@ -193,8 +195,8 @@ for name, period in [("synth", a.synth_period), ("report", a.report_period)]:
     ).write_text(f"""create_clock -name sys_clk -period {period} [get_ports clk_i]
 create_clock -name jtag_clk -period 100 [get_ports tck_i]
 set_clock_groups -asynchronous -group [get_clocks sys_clk] -group [get_clocks jtag_clk]
-set_clock_uncertainty -setup 0.52 [all_clocks]
-set_clock_uncertainty -hold 0.2 [all_clocks]
+set_clock_uncertainty -setup 0.50 [all_clocks]
+set_clock_uncertainty -hold 0.20 [all_clocks]
 set_input_delay 0.5 -clock sys_clk [remove_from_collection [all_inputs] [get_ports {{clk_i rst_ni tck_i tms_i td_i}}]]
 set_input_delay 0.5 -clock jtag_clk [get_ports {{tms_i td_i}}]
 set_output_delay 0.5 -clock sys_clk [remove_from_collection [all_outputs] [get_ports td_o]]

@@ -1,0 +1,12 @@
+Command: /home/s2400012841/chip-fullstack-2026/mynpu-softpe/npu/build/chip-mcmm20261126final2/simv +notimingcheck -l /home/s2400012841/chip-fullstack-2026/mynpu-softpe/npu/build/chip-mcmm20261126final2/run.log
+Chronologic VCS simulator copyright 1991-2020
+Contains Synopsys proprietary information.
+Compiler version Q-2020.03-SP2-7_Full64; Runtime version Q-2020.03-SP2-7_Full64;  Nov 26 05:07 2026
+ERROR :                    0 ++BUS CONFLICT++ : tb_chip_jtag.dut.i_pad_rst_ni
+CHIP JTAG PASS checks=34
+$finish called from file "/home/s2400012841/chip-fullstack-2026/mynpu-softpe/npu/tb/tb_chip_jtag.sv", line 195.
+$finish at simulation time          67531700000
+           V C S   S i m u l a t i o n   R e p o r t 
+Time: 67531700000 ps
+CPU Time:      6.040 seconds;       Data structure size:   6.2Mb
+Thu Nov 26 05:07:33 2026
