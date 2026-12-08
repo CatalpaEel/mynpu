@@ -1,0 +1,10 @@
+{
+  "ego1_mynpu.bit": {
+    "path": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261203-ego1-selected-rtl/ego1_mynpu.bit",
+    "sha256": "87b01bff9bc03e4e80833a4a27f841aff81e5c5a2182f8b07f3d1b3ba01b3196"
+  },
+  "ego1_mynpu.mcs": {
+    "path": "/home/s2400012841/chip-fullstack-2026/eda-runs/20261203-ego1-selected-rtl/ego1_mynpu.mcs",
+    "sha256": "ab3cd177354e7bde936640c742cce6707d1222bea73ca9c0bcb30489808f4453"
+  }
+}

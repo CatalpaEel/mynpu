@@ -1,5 +1,7 @@
 # mynpu
 
+当前选定 ASIC/FPGA 版本及问题清单见[版本检查记录](npu/docs/selected-version-review-20261204.md)。
+
 当前固定实板版本：[ego1-10mhz-20261116](npu/fpga/ego1/versions/ego1-10mhz-20261116/README.md)，
 硬件源码为 `53655b5`，PC物理地址访问修正为 `824c109`。
 Vivado 2023.2 的10MHz镜像已在EGo1实板通过2021次推理，JTAG 100kHz，运行阶段不暂停CPU。
@@ -7,7 +9,7 @@ bit/MCS、源码、程序/模型及原始记录均已归档；固定标签为 `e
 实板priv错误的定位与PC配置修正见[运行态板测记录](npu/fpga/ego1/SBA-RUNNING-20261116.md)。
 后续main源码变更需要另行验证，不能自动沿用该固定版本的结论。
 
-> 当前选定 ASIC 后端为 TT 综合、原 core、2 µm 电源环版本。四角 hold 通过，最差 +0.037 ns；SS setup 为 −2.347 ns。原生 DRC/PG/天线通过，Calibre 天线/WB 为零，严格 LVS 与 ESD/LUP DRC 仍有残项，全图形 1 µm seal ring 净空待独立验收。见[最新后端证据](npu/reports/asic_ring2_20261203/README.md)。外部访问采用 JTAG SBA，主线无 GPIO。
+> 当前选定 ASIC 后端为 TT 综合、原 core、2 µm 电源环版本。四角 hold 通过，最差 +0.037 ns；SS setup 为 −2.347 ns。原生 DRC/PG/天线通过，Calibre 天线/WB 为零，严格 LVS 与 ESD/LUP DRC 仍有残项，最终 GDS 排除 ref、TEXT、prBoundary、SEALRING 四个标记层后，实际出现的 36 层净空下界为 4.82 µm。见[最新后端证据](npu/reports/asic_ring2_20261203/README.md)。外部访问采用 JTAG SBA，主线无 GPIO。
 
 基于 CV32E40P 的整数 NPU，使用独立 Matrix、CNN、Vector 计算单元和软件任务调度。
 本文描述当前默认设计；配置来源为 [build_config.json](npu/build_config.json)，接口以 RTL 和软件头文件为准。

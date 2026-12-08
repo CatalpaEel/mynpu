@@ -2,15 +2,15 @@
 
 当前选定版本见[2026-12-03 后端与签核记录](asic_ring2_20261203/README.md)。
 
-2026-11-26更新。报告是冻结证据，文件名不带日期也不表示当前版本；不修改原报告里的历史数值或当时结论。
+当前 FPGA 实现见 [EGo1 实现证据](fpga_selected_20261203/README.md)。以下为历史档案。报告是冻结证据，文件名不带日期也不表示当前版本；不修改原报告里的历史数值或当时结论。
 
-## 当前采用的入口
+## 历史版本报告
 
 [多工艺角时序修复报告](../docs/asic-mcmm-hold-repair-20261126.md)解释本轮如何修复SS/FF违例、预留放置空间及完成最终验收。
 
 | 报告 | 适用范围 |
 | --- | --- |
-| [asic_mcmm_20261126/README.md](asic_mcmm_20261126/README.md) | 2026-11-26最新四PVT收敛：SS/TT/FF0/FF−40，20ns，hold最小+0.200ns；native DRC/PG/天线0，模型覆盖限制与新签核进展见报告。 |
+| [asic_mcmm_20261126/README.md](asic_mcmm_20261126/README.md) | 2026-11-26 四 PVT 历史结果：SS/TT/FF0/FF−40，20ns，hold最小+0.200ns；native DRC/PG/天线0，模型覆盖限制与新签核进展见报告。 |
 | [asic_main53655b5_20261118_validation.json](asic_main53655b5_20261118_validation.json) | 2026-11-18历史TT基线完整复跑与源码哈希；严格LVS/ERC残项保留。 |
 | [main53655b5_20261118_r1_fullchip_validation.json](main53655b5_20261118_r1_fullchip_validation.json) | 历史TT最终PNR：核心2.634323mm²、50MHz +0.457/+0.020ns；核心物理检查通过。 |
 | [lab5_main53655b5_20261118_r1_validation.json](lab5_main53655b5_20261118_r1_validation.json) | 历史TT最终Lab5：课程排除外DRC/天线/WB为0，教学LVS CORRECT，严格PR/ERC未关闭。 |
