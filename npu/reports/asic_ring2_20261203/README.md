@@ -1,5 +1,7 @@
 # 选定后端基线及最终检查
 
+2026-12-10 从 PNR 重新导出后，填充前后全部 8 项适用 LUP 检查均为零，最终原始 DRC 剩余 2416 条。[修正版报告与复现命令](res200/README.md)。
+
 选定运行 20261203-tt-ring2-gap1，修复后检查点 17_low_clean。TT 核心综合，18 ns 优化、20 ns 报告，high effort、门控，原 core，1950 µm PNR die，2 µm 电源环、2 µm 环间距及偏移。Setup uncertainty 0.50 ns，hold uncertainty 0.20 ns。当前 RTL 保留选定运行采用的 RF 行译码实现，bank 响应实验和量化前缀实验已回退。
 
 四角 hold SS/TT/FF0/FF−40 为 +0.216/+0.157/+0.048/+0.037 ns。四角 setup 为 −2.347/+4.838/+6.222/+6.403 ns。SS setup 按用户要求只报告。原生 DRC、核心 PG 和天线通过。常规连通性仍有 VDDPST/VSSPST 分类记录。

@@ -291,7 +291,7 @@ Library Manager：`mynpu_lab5_final → mynpu_asic_top → layout`，建议只�
 
 参考版可达到：综合约2.569738mm²，PNR核心约2.634323mm²，50MHz setup/hold约+0.457/+0.020ns，课程排除外DRC/天线/WB为0、教学LVS CORRECT。这些只是对照值，不是本工作区的预先验收结论。
 
-严格LVS参考版仍有IO PR电阻属性差异，ERC有7个层次/977个展开结果。教学LVS沿用3.48%电阻容差；原始DRC的课程排除项为DRM/ESD/MOM/LUP。必须保留严格报告、原始非零规则与ERC，不得把课程检查通过写成正式投片签核全部通过。TT单角、无Dummy后PEX/STA、无IR/EM、多角与DFT，是本练习明确的范围。
+严格LVS参考版仍有IO PR电阻属性差异，ERC有7个层次/977个展开结果。教学LVS沿用3.48%电阻容差；课程对 DRM/ESD/MOM/LUP 分类汇总。本项目对 LUP 单独验收，要求 dummy 前后两份报告都实际执行当前 1.8 V / 3.3 V 的八项检查且结果全零。必须保留严格报告、原始非零规则与ERC，不得把课程检查通过写成正式投片签核全部通过。TT单角、无Dummy后PEX/STA、无IR/EM、多角与DFT，是本练习明确的范围。
 
 ## 15. 可选批处理入口
 

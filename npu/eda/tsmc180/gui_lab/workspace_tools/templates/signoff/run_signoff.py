@@ -1,6 +1,7 @@
 """Run frozen Lab5 steps only after the 1950um PNR export is complete."""
 from pathlib import Path
 import subprocess,json,hashlib,gzip,shutil,concurrent.futures
+import re
 R=Path(__file__).resolve().parents[1];ROOT=R.parent.parent;PNR=ROOT/'eda-runs/20261118-main53655b5-fullchip-r1';W=R/'workspace'
 CAL=Path('/opt/eda/Mentor/aok_cal_2022.3_17.8/bin');PDK=Path('/home/almalinux/tsmc180');MAC=ROOT/'soc_cv32e40p_template_pnr-stu/src/macro/RA1SHD_2048x32M8'
 MAP=PDK/'t018cmsp007k3_1_3a/tsmc18mm_1.8v_3.3v_T-018-CM-SP-007-K3_IC61_bsim4.5_pdk_v1.3a_20170119/PDK/tsmc18/tsmc18.layermap'
@@ -19,6 +20,23 @@ def step(name,cmd,cwd,marker=None,markerfile=None,outputs=()):
  text=Path(markerfile or log).read_text(errors='replace');ok=not changed and rc==0 and (marker is None or marker in text) and all(Path(p).is_file() and Path(p).stat().st_size for p in outputs)
  record.write_text(json.dumps({'command':[str(x) for x in cmd],'cwd':str(cwd),'returncode':rc,'input_sha256':inputs,'changed_during_run':changed,'command_completed':ok,'output_sha256':{str(p):sha(p) for p in outputs if Path(p).is_file()},'launcher_log_sha256':sha(log)},indent=2)+'\n');print(name,'COMPLETED' if ok else 'FAILED',flush=True)
  if not ok:raise RuntimeError(name+' failed; '+str(log))
+
+def require_lup_clean(report):
+    # Active LUP checks for the 1.8 V core / 3.3 V IO deck. Disabled or
+    # missing checks cannot be accepted as a zero count.
+    expected = {
+        "LUP.1g", "LUP.2g", "LUP.3.1g_1.8V", "LUP.3.3g_3.3V",
+        "LUP.4g", "LUP.5.1g_1.8V", "LUP.5.3g_3.3V", "LUP.6",
+    }
+    rows = re.findall(
+        r"^RULECHECK (LUP\.\S+)\s+\.+ TOTAL Result Count = (\d+)\s+\((\d+)\)",
+        report.read_text(), re.MULTILINE,
+    )
+    missing = expected.difference(name for name, _, _ in rows)
+    failed = [name for name, count, expanded in rows if int(count) or int(expanded)]
+    if missing or failed:
+        raise RuntimeError(f"{report}: missing LUP checks {sorted(missing)}, violations {failed}")
+
 def main():
  ready=json.loads((PNR/'signoff_input_ready.json').read_text())
  for p,h in ready['input_sha256'].items():assert sha(p)==h
@@ -38,6 +56,7 @@ def main():
  step('build_layout',['virtuoso','-nograph','-nocdsinit','-restore',R/'scripts/build_layout.il','-log',R/'logs/build_layout.log'],W,'LAB5_BUILD_1950_LAYOUT_PASS',outputs=[R/'outputs/sealring_poc.txt'])
  step('pre_streamout',['strmout','-library','mynpu_lab5_exact','-strmFile',R/'outputs/mynpu_asic_top_preDummy.gds','-topCell','mynpu_asic_top','-view','layout','-case','Preserve','-techLib','mynpu_tech2000','-layerMap',MAP,'-logFile',R/'logs/pre_streamout.log'],W,"Translation completed. '0' error",R/'logs/pre_streamout.log',[R/'outputs/mynpu_asic_top_preDummy.gds'])
  step('drc_pre',[CAL/'calibre','-drc','-hier','-turbo','8',R/'rules/pre.drc'],R/'drc_pre','CALIBRE::DRC-H COMPLETED',outputs=[R/'drc_pre/summary.rpt'])
+ require_lup_clean(R/'drc_pre/summary.rpt')
  for folder in ['metal','od']:(R/'dummy'/folder).mkdir(exist_ok=True)
  def fill(kind):
   metal=kind=='metal';name='dummy_metal' if metal else 'dummy_od_po';rule=R/'dummy'/('Dummy_Metal_Calibre_0.18um.215a' if metal else 'Dummy_OD_PO_Calibre_0.18um.210a');out=R/'dummy'/kind/('DM.gds' if metal else 'DOD.gds')
@@ -55,6 +74,7 @@ def main():
   else:
    step(name,[CAL/'calibre','-drc','-hier','-turbo','8',R/'rules'/rule],R/folder,'CALIBRE::DRC-H COMPLETED',outputs=[R/folder/'summary.rpt'])
  with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(verify,jobs))
+ require_lup_clean(R/'drc_post/summary.rpt')
  (R/'outputs/final_inputs.sha256').write_text(''.join(f'{sha(p)}  {p}\n' for p in [R/'outputs/mynpu_asic_top_postDummy.gds',R/'cdl/mynpu_asic_top.cdl']))
  print('LAB5_RF1R1W_DIE1950_COMMANDS_COMPLETED',flush=True)
 if __name__=='__main__':main()

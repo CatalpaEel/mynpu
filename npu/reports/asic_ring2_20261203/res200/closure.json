@@ -1,0 +1,121 @@
+{
+  "run": "eda-runs/20261210-ring2-lup-closure",
+  "deck_revision": "2.14a",
+  "core_v": 1.8,
+  "io_v": 3.3,
+  "final_gds": "bd899c5755cf21dc2e48eab37b9c589ca443550ae38fbddf27b76835669c1c7f  /home/s2400012841/chip-fullstack-2026/eda-runs/20261210-ring2-lup-closure/outputs/mynpu_asic_top_postDummy.gds",
+  "reports": {
+    "drc_pre": {
+      "file": "eda-runs/20261210-ring2-lup-closure/drc_pre/summary.rpt",
+      "sha256": "d13e58e748ab2cfa4a3eace1fe85cf710245d56a33a461928bcb5f83b3e20954",
+      "checks": 523,
+      "result_counts": [
+        2419,
+        21731
+      ],
+      "lup": {
+        "LUP.1g": [
+          0,
+          0
+        ],
+        "LUP.2g": [
+          0,
+          0
+        ],
+        "LUP.3.1g_1.8V": [
+          0,
+          0
+        ],
+        "LUP.3.3g_3.3V": [
+          0,
+          0
+        ],
+        "LUP.4g": [
+          0,
+          0
+        ],
+        "LUP.5.1g_1.8V": [
+          0,
+          0
+        ],
+        "LUP.5.3g_3.3V": [
+          0,
+          0
+        ],
+        "LUP.6": [
+          0,
+          0
+        ]
+      }
+    },
+    "drc_post": {
+      "file": "eda-runs/20261210-ring2-lup-closure/drc_post/summary.rpt",
+      "sha256": "e46bc28b030f0405b88da2e71de2a598c65043c60b343411683f273bf3fd6cff",
+      "checks": 523,
+      "result_counts": [
+        2416,
+        21728
+      ],
+      "lup": {
+        "LUP.1g": [
+          0,
+          0
+        ],
+        "LUP.2g": [
+          0,
+          0
+        ],
+        "LUP.3.1g_1.8V": [
+          0,
+          0
+        ],
+        "LUP.3.3g_3.3V": [
+          0,
+          0
+        ],
+        "LUP.4g": [
+          0,
+          0
+        ],
+        "LUP.5.1g_1.8V": [
+          0,
+          0
+        ],
+        "LUP.5.3g_3.3V": [
+          0,
+          0
+        ],
+        "LUP.6": [
+          0,
+          0
+        ]
+      }
+    },
+    "antenna": {
+      "file": "eda-runs/20261210-ring2-lup-closure/antenna/summary.rpt",
+      "sha256": "807786d2fbb4a8655f929cfe5158381609372295392d045a18ee595891da7b2d",
+      "checks": 62,
+      "result_counts": [
+        0,
+        0
+      ],
+      "lup": {}
+    },
+    "wb": {
+      "file": "eda-runs/20261210-ring2-lup-closure/wb/summary.rpt",
+      "sha256": "78f13d985503fdeb3a5eb7c3837358bcf0518bcfea4a0996e60193bca1a3a18d",
+      "checks": 64,
+      "result_counts": [
+        0,
+        0
+      ],
+      "lup": {}
+    }
+  },
+  "verified_res200_polygons_per_gds": 9,
+  "polygon_verification": [
+    "/home/s2400012841/chip-fullstack-2026/eda-runs/20261210-ring2-lup-closure/outputs/mynpu_asic_top_preDummy.gds: all nine RES200 polygons match",
+    "/home/s2400012841/chip-fullstack-2026/eda-runs/20261210-ring2-lup-closure/outputs/mynpu_asic_top_postDummy.gds: all nine RES200 polygons match",
+    "/home/s2400012841/chip-fullstack-2026/eda-runs/20261210-ring2-lup-closure/outputs/gui_roundtrip.gds: all nine RES200 polygons match"
+  ]
+}

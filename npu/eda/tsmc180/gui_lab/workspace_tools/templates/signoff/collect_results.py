@@ -1,5 +1,6 @@
 from pathlib import Path
 import json,re,hashlib,sys,importlib.util
+from run_signoff import require_lup_clean
 R=Path(__file__).resolve().parents[1];ROOT=R.parent.parent
 spec=importlib.util.spec_from_file_location('lab5_checks',ROOT/'mynpu-softpe/npu/eda/tsmc180/collect_lab5.py');lib=importlib.util.module_from_spec(spec);spec.loader.exec_module(lib)
 def sha(p):
@@ -7,7 +8,9 @@ def sha(p):
 def main():
  m=json.loads((R/'manifest.json').read_text());pnr=Path(m['source_pnr_run']);assert sha(pnr/'manifest.json')==m['source_pnr_manifest_sha256']
  for p,h in m['input_sha256'].items():assert sha(p)==h and sha(R/'inputs'/Path(p).name)==h
- drc=lib.checks(R/'drc_post/summary.rpt');remaining=[row for row in drc['nonzero'] if not row['rule'].startswith(('DRM','ESD','MOM','LUP'))];drc.update(course_exclusions=['DRM','ESD','MOM','LUP'],remaining_after_course_exclusions=remaining,course_passed=not remaining)
+ for stage in ('drc_pre', 'drc_post'):
+  require_lup_clean(R/stage/'summary.rpt')
+ drc=lib.checks(R/'drc_post/summary.rpt');remaining=[row for row in drc['nonzero'] if not row['rule'].startswith(('DRM','ESD','MOM'))];drc.update(course_exclusions=['DRM','ESD','MOM'],remaining_after_course_exclusions=remaining,course_passed=not remaining)
  strict=lib.lvs(R/'lvs_strict/report.rpt');lvs=lib.lvs(R/'lvs/report.rpt');erc=lib.checks(R/'lvs/erc.summary',erc=True);ant=lib.checks(R/'antenna/summary.rpt');wb=lib.checks(R/'wb/summary.rpt')
  txt=(R/'outputs/sealring_poc.txt').read_text();bounds=list(map(float,re.findall(r'-?\d+\.\d+',txt.splitlines()[0])));assert len(bounds)==4,bounds
  outer=[bounds[2]-bounds[0],bounds[3]-bounds[1]];dims={'die_um':m['die_um'],'sealring_bbox_um':bounds,'sealring_outer_um':outer,'course_die_limit_um':[1950,1950],'course_ring_limit_um':[1980,1980]};dims['passed']=all(x<=1950 for x in m['die_um']) and all(x<=1980+1e-6 for x in outer)
